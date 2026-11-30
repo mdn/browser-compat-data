@@ -159,8 +159,15 @@
             "web-features:css-object-model-csspseudoelement"
           ],
           "support": {
-            "chrome": {
-              "version_added": "160"
+"chrome": {
+              "version_added": "157",
+              "flags": [
+                {
+                  "type": "preference",
+                  "name": "#enable-experimental-web-platform-features",
+                  "value_to_set": "Enabled"
+                }
+              ]
             },
             "chrome_android": "mirror",
             "edge": "mirror",
