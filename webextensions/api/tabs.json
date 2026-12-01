@@ -1422,10 +1422,17 @@
                   "version_added": "43"
                 },
                 "edge": "mirror",
-                "firefox": {
-                  "version_added": "45",
-                  "notes": "Before Firefox 110, returns 1, regardless of the default zoom factor setting."
-                },
+                "firefox": [
+                  {
+                    "version_added": "110"
+                  },
+                  {
+                    "version_added": "45",
+                    "version_removed": "110",
+                    "partial_implementation": true,
+                    "notes": "Returns 1, regardless of the default zoom factor setting."
+                  }
+                ],
                 "firefox_android": {
                   "version_added": false
                 },

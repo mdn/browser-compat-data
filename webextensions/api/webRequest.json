@@ -1466,14 +1466,28 @@
               "edge": {
                 "version_added": "14"
               },
-              "firefox": {
-                "version_added": "45",
-                "notes": "Before Firefox 138, exposed but non-functional."
-              },
-              "firefox_android": {
-                "version_added": "48",
-                "notes": "Before Firefox for Android 138, exposed but non-functional."
-              },
+              "firefox": [
+                {
+                  "version_added": "138"
+                },
+                {
+                  "version_added": "45",
+                  "version_removed": "138",
+                  "partial_implementation": true,
+                  "notes": "Exposed but non-functional"
+                }
+              ],
+              "firefox_android": [
+                {
+                  "version_added": "138"
+                },
+                {
+                  "version_added": "48",
+                  "version_removed": "138",
+                  "partial_implementation": true,
+                  "notes": "Exposed but non-functional"
+                }
+              ],
               "opera": "mirror",
               "safari": {
                 "version_added": false
