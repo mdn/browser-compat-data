@@ -31,7 +31,7 @@ const fixDescriptions = (filename, actual) => {
 
     for (const error of errors) {
       if (typeof error === 'string') {
-        // Ignore HTML validation failures
+        // Ignore errors without an automatic fix
         continue;
       }
 
