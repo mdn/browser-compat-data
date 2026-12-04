@@ -1,5 +1,20 @@
 # @mdn/browser-compat-data release notes
 
+## [v8.1.13](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13)
+
+December 4, 2026
+
+### Additions
+
+- `api.CSS.layoutWorklet_static` ([#31368](https://github.com/mdn/browser-compat-data/pull/31368))
+
+### Statistics
+
+- 3 contributors have changed 2 files with 45 additions and 6 deletions in 3 commits ([`v8.1.12...v8.1.13`](https://github.com/mdn/browser-compat-data/compare/v8.1.12...v8.1.13))
+- 21,347 total features
+- 1,298 total contributors
+- 5,795 total stargazers
+
 ## [v8.1.12](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.12)
 
 December 3, 2026
