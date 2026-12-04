@@ -22,6 +22,21 @@ describe('test-descriptions', () => {
       assert.equal(errors.length, 0);
     });
 
+    it('should require a description for a static API member', () => {
+      const path = 'api.Interface.create_static';
+      assert.deepEqual(processData({ support: {} }, 'api', path), [
+        `Missing description for static API member ${path}`,
+      ]);
+      assert.deepEqual(
+        processData(
+          { support: {}, description: '`create()` static method' },
+          'api',
+          path,
+        ),
+        [],
+      );
+    });
+
     it('should check description for constructor', () => {
       const path = 'api.Interface.Interface';
       /** @type {InternalCompatStatement} */
