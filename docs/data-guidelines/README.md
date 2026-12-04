@@ -9,7 +9,7 @@ This file contains general guidelines that apply to all features added to BCD. F
 
 ## Choosing a version number
 
-Use version numbers to reflect which _release line_ (major or minor but not patch-level releases) first supported a feature, rather than absolute version numbers. The only exception to this is Bun (see below).
+Use version numbers to reflect which _release line_ (major or minor but not patch-level releases) first supported a feature, rather than absolute version numbers. The only exceptions to this are Bun, Deno, and rarely Node.js (see below).
 
 BCD does not record absolute version numbers, such as Chrome 76.0.3809.46; instead BCD records significant releases (such as Chrome 76). Use the earliest applicable release line for recording support for a given feature. For example, if a feature was not added in Chrome 76.0.3700.43, but added in Chrome 76.0.3809.46, then the supported version is 76. Likewise, if a feature was not available in Safari 10.1.1, but added in Safari 10.1.3, then the supported version is 10.1.
 
@@ -81,6 +81,12 @@ This versioning scheme came at [Apple's request, in #2006](https://github.com/md
 ### Bun versioning
 
 Since Bun upgrades the WebKit version also in patch releases, which may include new features, BCD tracks patch releases for Bun.
+
+### Deno and Node.js versioning
+
+Since Deno upgrades the V8 version and adds features also in patch releases, BCD tracks Deno patch releases that upgrade V8 or change support for a feature tracked in BCD. If a feature first shipped in such a patch release (ex. Deno 2.6.6), record that patch version, rather than the next minor version. Other Deno patch releases are not added.
+
+Node.js usually adds features, including backports to older major versions (see [Backported releases](#backported-releases)), in minor releases, so BCD tracks Node.js minor releases (ex. 20.17.0). In the rare case that a feature first shipped in a Node.js patch release, record that patch version, as for Deno.
 
 ### Choosing `"preview"` values
 
