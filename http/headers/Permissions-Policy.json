@@ -389,6 +389,7 @@
         },
         "clipboard-read": {
           "__compat": {
+            "mdn_url": "https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Permissions-Policy/clipboard-read",
             "support": {
               "chrome": {
                 "version_added": "85"
@@ -419,6 +420,7 @@
         },
         "clipboard-write": {
           "__compat": {
+            "mdn_url": "https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Permissions-Policy/clipboard-write",
             "support": {
               "chrome": {
                 "version_added": "85"
@@ -631,6 +633,38 @@
             "support": {
               "chrome": {
                 "version_added": "88"
+              },
+              "chrome_android": "mirror",
+              "edge": "mirror",
+              "firefox": {
+                "version_added": false
+              },
+              "firefox_android": "mirror",
+              "oculus": "mirror",
+              "opera": "mirror",
+              "opera_android": "mirror",
+              "safari": {
+                "version_added": false
+              },
+              "safari_ios": "mirror",
+              "samsunginternet_android": "mirror",
+              "webview_android": "mirror",
+              "webview_ios": "mirror"
+            },
+            "status": {
+              "experimental": true,
+              "standard_track": true,
+              "deprecated": false
+            }
+          }
+        },
+        "focus-without-user-activation": {
+          "__compat": {
+            "spec_url": "https://html.spec.whatwg.org/multipage/infrastructure.html#focus-without-user-activation-feature",
+            "support": {
+              "chrome": {
+                "version_added": "158",
+                "notes": "The default allowlist is `*` rather than the specification's `'self'`. See [bug 587978069](https://crbug.com/587978069)."
               },
               "chrome_android": "mirror",
               "edge": "mirror",
@@ -1730,14 +1764,7 @@
             "spec_url": "https://wicg.github.io/install-element/#web-app-installation-policy-controlled-feature",
             "support": {
               "chrome": {
-                "version_added": "154",
-                "flags": [
-                  {
-                    "type": "preference",
-                    "name": "#web-app-installation-api",
-                    "value_to_set": "Enabled"
-                  }
-                ]
+                "version_added": "158"
               },
               "chrome_android": "mirror",
               "edge": "mirror",
