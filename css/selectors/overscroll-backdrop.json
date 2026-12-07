@@ -1,14 +1,20 @@
 {
   "css": {
-    "properties": {
-      "background-repeat-y": {
+    "selectors": {
+      "overscroll-backdrop": {
         "__compat": {
-          "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-repeat-y",
-          "spec_url": "https://drafts.csswg.org/css-backgrounds-4/#background-repeat-longhands",
+          "description": "`::overscroll-backdrop`",
+          "spec_url": "https://drafts.csswg.org/css-overscroll-2/#overscroll-backdrop-pseudo",
           "support": {
             "chrome": {
-              "version_added": "5",
-              "version_removed": "120"
+              "version_added": "147",
+              "flags": [
+                {
+                  "type": "preference",
+                  "name": "#enable-experimental-web-platform-features",
+                  "value_to_set": "Enabled"
+                }
+              ]
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -20,10 +26,7 @@
             "opera": "mirror",
             "opera_android": "mirror",
             "safari": {
-              "version_added": "5",
-              "version_removed": "15",
-              "partial_implementation": true,
-              "notes": "`CSS.supports('background-repeat-y')` returns `true`, but the property has no effect."
+              "version_added": false
             },
             "safari_ios": "mirror",
             "samsunginternet_android": "mirror",
