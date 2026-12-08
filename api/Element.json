@@ -3190,7 +3190,8 @@
             "firefox": {
               "version_added": "53",
               "notes": [
-                "Starting in Firefox 68, the `auxclick` event is used to trigger the _new tab on middle-click_ action; previously, this had been done with the `click` event. Apps can prevent middle-click from opening new tabs (or middle-click to paste, if that feature is enabled) by intercepting `auxclick` on links, and `auxclick` event handlers can now open popups without triggering the popup blocker.",
+                "Before Firefox 68, canceling `auxclick` doesn't prevent a middle-click from opening a link in a new tab or, where middle-click paste is enabled, from pasting. See [bug 1379466](https://bugzil.la/1379466).",
+                "Before Firefox 68, opening a popup from an `auxclick` handler triggers the popup blocker. See [bug 1379466](https://bugzil.la/1379466).",
                 "Before Firefox 162, the back and forward mouse buttons (`button` values `3` and `4`) don't fire this event. See [bug 2073171](https://bugzil.la/2073171)."
               ]
             },
