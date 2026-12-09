@@ -1,12 +1,20 @@
 {
   "css": {
-    "properties": {
-      "-webkit-hyphenate-limit-lines": {
+    "selectors": {
+      "overscroll-closed": {
         "__compat": {
+          "description": "`::overscroll-closed`",
+          "spec_url": "https://drafts.csswg.org/css-overscroll-2/#selectordef-overscroll-closed",
           "support": {
             "chrome": {
-              "version_added": "16",
-              "version_removed": "30"
+              "version_added": "147",
+              "flags": [
+                {
+                  "type": "preference",
+                  "name": "#enable-experimental-web-platform-features",
+                  "value_to_set": "Enabled"
+                }
+              ]
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -18,7 +26,7 @@
             "opera": "mirror",
             "opera_android": "mirror",
             "safari": {
-              "version_added": "6"
+              "version_added": false
             },
             "safari_ios": "mirror",
             "samsunginternet_android": "mirror",
@@ -27,7 +35,7 @@
           },
           "status": {
             "experimental": true,
-            "standard_track": false,
+            "standard_track": true,
             "deprecated": false
           }
         }
