@@ -527,11 +527,21 @@
             "web-features:serial"
           ],
           "support": {
-            "chrome": {
-              "version_added": "89"
-            },
+            "chrome": [
+              {
+                "version_added": "106"
+              },
+              {
+                "version_added": "89",
+                "version_removed": "106",
+                "partial_implementation": true,
+                "notes": "Supports default readers only (not byob readers)."
+              }
+            ],
             "chrome_android": {
-              "version_added": "138"
+              "version_added": "138",
+              "partial_implementation": true,
+              "notes": "Supports default readers only (not byob readers)."
             },
             "edge": "mirror",
             "firefox": {
