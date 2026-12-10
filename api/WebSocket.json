@@ -120,9 +120,9 @@
             "deprecated": false
           }
         },
-        "options_protocols_parameter": {
+        "options_parameter": {
           "__compat": {
-            "description": "`options.protocols` parameter",
+            "description": "`options` parameter",
             "support": {
               "chrome": {
                 "version_added": "155",
@@ -156,43 +156,81 @@
               "standard_track": false,
               "deprecated": false
             }
-          }
-        },
-        "options_targetAddressSpace_parameter": {
-          "__compat": {
-            "description": "`options.targetAddressSpace` parameter",
-            "support": {
-              "chrome": {
-                "version_added": "155",
-                "flags": [
-                  {
-                    "type": "preference",
-                    "name": "#enable-experimental-web-platform-features",
-                    "value_to_set": "Enabled"
-                  }
-                ]
+          },
+          "options_parameter.protocols": {
+            "__compat": {
+              "description": "`options.protocols`",
+              "support": {
+                "chrome": {
+                  "version_added": "155",
+                  "flags": [
+                    {
+                      "type": "preference",
+                      "name": "#enable-experimental-web-platform-features",
+                      "value_to_set": "Enabled"
+                    }
+                  ]
+                },
+                "chrome_android": "mirror",
+                "edge": "mirror",
+                "firefox": {
+                  "version_added": false
+                },
+                "firefox_android": "mirror",
+                "oculus": "mirror",
+                "opera": "mirror",
+                "opera_android": "mirror",
+                "safari": {
+                  "version_added": false
+                },
+                "safari_ios": "mirror",
+                "samsunginternet_android": "mirror",
+                "webview_android": "mirror",
+                "webview_ios": "mirror"
               },
-              "chrome_android": "mirror",
-              "edge": "mirror",
-              "firefox": {
-                "version_added": false
+              "status": {
+                "experimental": true,
+                "standard_track": false,
+                "deprecated": false
+              }
+            }
+          },
+          "options_parameter.targetAddressSpace": {
+            "__compat": {
+              "description": "`options.targetAddressSpace`",
+              "support": {
+                "chrome": {
+                  "version_added": "155",
+                  "flags": [
+                    {
+                      "type": "preference",
+                      "name": "#enable-experimental-web-platform-features",
+                      "value_to_set": "Enabled"
+                    }
+                  ]
+                },
+                "chrome_android": "mirror",
+                "edge": "mirror",
+                "firefox": {
+                  "version_added": false
+                },
+                "firefox_android": "mirror",
+                "oculus": "mirror",
+                "opera": "mirror",
+                "opera_android": "mirror",
+                "safari": {
+                  "version_added": false
+                },
+                "safari_ios": "mirror",
+                "samsunginternet_android": "mirror",
+                "webview_android": "mirror",
+                "webview_ios": "mirror"
               },
-              "firefox_android": "mirror",
-              "oculus": "mirror",
-              "opera": "mirror",
-              "opera_android": "mirror",
-              "safari": {
-                "version_added": false
-              },
-              "safari_ios": "mirror",
-              "samsunginternet_android": "mirror",
-              "webview_android": "mirror",
-              "webview_ios": "mirror"
-            },
-            "status": {
-              "experimental": true,
-              "standard_track": false,
-              "deprecated": false
+              "status": {
+                "experimental": true,
+                "standard_track": false,
+                "deprecated": false
+              }
             }
           }
         },
