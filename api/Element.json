@@ -3228,10 +3228,15 @@
             "edge": "mirror",
             "firefox": {
               "version_added": "53",
-              "notes": "Starting in Firefox 68, the `auxclick` event is used to trigger the _new tab on middle-click_ action; previously, this had been done with the `click` event. Apps can prevent middle-click from opening new tabs (or middle-click to paste, if that feature is enabled) by intercepting `auxclick` on links, and `auxclick` event handlers can now open popups without triggering the popup blocker."
+              "notes": [
+                "Before Firefox 68, canceling `auxclick` doesn't prevent a middle-click from opening a link in a new tab or, where middle-click paste is enabled, from pasting. See [bug 1379466](https://bugzil.la/1379466).",
+                "Before Firefox 68, opening a popup from an `auxclick` handler triggers the popup blocker. See [bug 1379466](https://bugzil.la/1379466).",
+                "Before Firefox 162, the back and forward mouse buttons (`button` values `3` and `4`) don't fire this event. See [bug 2073171](https://bugzil.la/2073171)."
+              ]
             },
             "firefox_android": {
-              "version_added": "53"
+              "version_added": "53",
+              "notes": "The back and forward mouse buttons (`button` values `3` and `4`) don't fire this event. See [bug 2094817](https://bugzil.la/2094817)."
             },
             "oculus": "mirror",
             "opera": "mirror",
@@ -7281,9 +7286,13 @@
               "version_added": "12"
             },
             "firefox": {
-              "version_added": "6"
+              "version_added": "6",
+              "notes": "Before Firefox 162, the back and forward mouse buttons (`button` values `3` and `4`) don't fire this event. See [bug 2073171](https://bugzil.la/2073171)."
             },
-            "firefox_android": "mirror",
+            "firefox_android": {
+              "version_added": "6",
+              "notes": "The back and forward mouse buttons (`button` values `3` and `4`) don't fire this event. See [bug 2094817](https://bugzil.la/2094817)."
+            },
             "ie": {
               "version_added": "9"
             },
@@ -7561,9 +7570,13 @@
               "version_added": "12"
             },
             "firefox": {
-              "version_added": "6"
+              "version_added": "6",
+              "notes": "Before Firefox 162, the back and forward mouse buttons (`button` values `3` and `4`) don't fire this event. See [bug 2073171](https://bugzil.la/2073171)."
             },
-            "firefox_android": "mirror",
+            "firefox_android": {
+              "version_added": "6",
+              "notes": "The back and forward mouse buttons (`button` values `3` and `4`) don't fire this event. See [bug 2094817](https://bugzil.la/2094817)."
+            },
             "ie": {
               "version_added": "9"
             },
