@@ -1,5 +1,27 @@
 # @mdn/browser-compat-data release notes
 
+## [v8.1.14](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14)
+
+December 11, 2026
+
+### Additions
+
+- `api.AudioWorkletGlobalScope.performance` ([#31434](https://github.com/mdn/browser-compat-data/pull/31434))
+- `api.IntersectionObserver.IntersectionObserver.options_delay_parameter` ([#31412](https://github.com/mdn/browser-compat-data/pull/31412))
+- `api.WebSocket.WebSocket.options_parameter` ([#31350](https://github.com/mdn/browser-compat-data/pull/31350))
+- `api.WebSocket.WebSocket.options_parameter.protocols` ([#31350](https://github.com/mdn/browser-compat-data/pull/31350))
+- `api.WebSocket.WebSocket.options_parameter.targetAddressSpace` ([#31350](https://github.com/mdn/browser-compat-data/pull/31350))
+- `api.WorkletPerformance` ([#31434](https://github.com/mdn/browser-compat-data/pull/31434))
+- `api.WorkletPerformance.now` ([#31434](https://github.com/mdn/browser-compat-data/pull/31434))
+- `browsers.edge.releases.162` ([#31435](https://github.com/mdn/browser-compat-data/pull/31435))
+
+### Statistics
+
+- 6 contributors have changed 11 files with 405 additions and 156 deletions in 9 commits ([`v8.1.13...v8.1.14`](https://github.com/mdn/browser-compat-data/compare/v8.1.13...v8.1.14))
+- 21,377 total features
+- 1,302 total contributors
+- 5,799 total stargazers
+
 ## [v8.1.13](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13)
 
 December 10, 2026
