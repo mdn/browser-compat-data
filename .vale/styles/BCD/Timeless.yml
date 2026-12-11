@@ -1,0 +1,10 @@
+extends: existence
+message: "Avoid the time-relative word '%s'. Prefer absolute version numbers."
+link: https://github.com/mdn/browser-compat-data/blob/main/docs/data-guidelines/README.md#write-timeless-notes
+level: error
+ignorecase: true
+tokens:
+  - now
+  - currently
+  - "(?:is|are|was|were|been|has|have|had) recently"
+  - nowadays
