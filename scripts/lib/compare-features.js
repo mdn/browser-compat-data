@@ -7,6 +7,7 @@ const specialOrder = [
   'context_block',
   'context_flex',
   'context_grid',
+  'context_inline',
   'context_multicol',
   'context_position_absolute',
 ];
