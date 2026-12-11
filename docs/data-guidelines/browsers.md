@@ -25,7 +25,7 @@ To add a new browser release:
 4. Set the `status` of the previous browser release to `"retired"`
    - If you are adding a beta browser release, skip this step
 
-You should only add releases with major and minor semver bump. See [Choosing a version number](./README.md#choosing-a-version-number) for more details.
+You should only add releases with major and minor semver bump. Patch releases are an exception for Bun, Deno, and rarely Node.js, see [Bun versioning](./README.md#bun-versioning) and [Deno and Node.js versioning](./README.md#deno-and-nodejs-versioning). See [Choosing a version number](./README.md#choosing-a-version-number) for more details.
 
 ### Node.js
 
@@ -47,6 +47,17 @@ To add a new Node.js release:
    - ...`"current"`, if it is the version with the highest semver
    - ...`"esr"`, if it is the latest version within that major version
 4. Set the `status` all other versions within that major version to `"retired"`
+
+Add Node.js minor releases (ex. v14.3.0). Add a patch release (ex. v14.3.1) only if it meets one of the criteria above, which is rare.
+
+### Deno
+
+For Deno, new minor versions (ex. v2.8) should be added when released. Deno patch versions (ex. v2.8.2) may be added only if:
+
+- The Deno version includes a V8 engine bump
+- Support has changed for a feature tracked in BCD
+
+Set the `status` of the newest Deno release to `"current"`, and the `status` of all other releases to `"retired"`.
 
 ## Addition of browsers
 
