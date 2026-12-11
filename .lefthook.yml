@@ -23,6 +23,16 @@ pre-commit:
       run: npm run lint:fix {staged_files} && git add lint/common/standard-track-exceptions.txt
       stage_fixed: true
 
+    - name: vale
+      glob: "**/*.json"
+      exclude:
+        - .vscode/*.json
+        - build/*.json
+        - browsers/*.json
+        - schemas/*.json
+        - types/*.json
+      run: npx vale {staged_files}
+
 pre-push:
   piped: true
   jobs:

@@ -1,0 +1,6 @@
+engine: dasel
+scopes:
+  - name: notes
+    expr: search(has("notes")).map(notes)
+    join: "\n"
+    type: md
