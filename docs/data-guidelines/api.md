@@ -16,6 +16,20 @@ This guideline was proposed in [#7936](https://github.com/mdn/browser-compat-dat
 
 For example, [`ScrollToOptions`](https://drafts.csswg.org/cssom-view/#dictdef-scrolltooptions) is a dictionary defined in the CSSOM View specification. The properties of this dictionary are available to an argument of various methods, including `Element.scroll()`, `Element.scrollTo()`, `Window.scrollBy()` and more. These properties are added to each of the members as [parameter object features](./README.md#parameters-and-parameter-object-features).
 
+## Values of HTML attributes
+
+Don't add the values of an HTML or SVG attribute as subfeatures of the API property that gets and sets the attribute (for example, by [reflecting](https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflecting-content-attributes-in-idl-attributes) it). Record them under the attribute in the `html` or `svg` tree only. This applies even if the values match a Web IDL enum, such as `ReferrerPolicy`: the enum guideline above covers properties and parameters typed as the enum (like `Request.referrerPolicy`), not reflected `DOMString` properties.
+
+For example, record the `hint` value of the `popover` attribute as `html.global_attributes.popover.hint`, not as `api.HTMLElement.popover.hint`.
+
+If a browser supports a value on the attribute, but setting or reading that value through the property behaves differently, contrary to the specification, add a note to the property's support statement for those versions. Also set `"partial_implementation": true` if the [general usage guidelines](./README.md#partial_implementation-general-usage-guidelines) call for it.
+
+For example, if a browser supports `contenteditable="plaintext-only"`, but `element.contentEditable = "plaintext-only"` throws a `SyntaxError` even though the specification accepts the value, add a note to `api.HTMLElement.contentEditable` such as "Setting `contentEditable` to `plaintext-only` throws a `SyntaxError`."
+
+For existing data that doesn't follow this guideline, first check any support data or notes that differ from the `html` or `svg` tree and move the correct ones there before removing the API subfeature.
+
+This guideline was adopted in [#31478](https://github.com/mdn/browser-compat-data/pull/31478).
+
 ## Mixins
 
 [Interface mixins](https://webidl.spec.whatwg.org/#idl-interface-mixins) in Web IDL are used in specifications to define Web APIs. For web developers, they aren't observable directly; they act as helpers for web browser engineers to avoid internally repeating API definitions. Add mixin members directly to the corresponding interface they're exposed on.
