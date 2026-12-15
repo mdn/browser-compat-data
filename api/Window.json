@@ -4418,11 +4418,17 @@
             "oculus": "mirror",
             "opera": "mirror",
             "opera_android": "mirror",
-            "safari": {
-              "version_added": "18.2",
-              "partial_implementation": true,
-              "notes": "Cross-origin navigation does not fire `pageswap`. See [bug 306447](https://webkit.org/b/306447)."
-            },
+            "safari": [
+              {
+                "version_added": "26.4"
+              },
+              {
+                "version_added": "18.2",
+                "version_removed": "26.4",
+                "partial_implementation": true,
+                "notes": "Cross-origin navigation does not fire `pageswap`. See [bug 306447](https://webkit.org/b/306447)."
+              }
+            ],
             "safari_ios": "mirror",
             "samsunginternet_android": "mirror",
             "webview_android": "mirror",

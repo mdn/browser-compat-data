@@ -1,5 +1,58 @@
 # @mdn/browser-compat-data release notes
 
+## [v8.1.13](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.13)
+
+December 10, 2026
+
+### Removals
+
+- `api.Permissions.permission_accessibility-events` ([#31391](https://github.com/mdn/browser-compat-data/pull/31391))
+- `css.properties.background-repeat-x` ([#31169](https://github.com/mdn/browser-compat-data/pull/31169))
+- `css.properties.background-repeat-y` ([#31169](https://github.com/mdn/browser-compat-data/pull/31169))
+
+### Additions
+
+- `api.CSS.layoutWorklet_static` ([#31368](https://github.com/mdn/browser-compat-data/pull/31368))
+- `api.Element.ariaActionsElements` ([#31373](https://github.com/mdn/browser-compat-data/pull/31373))
+- `api.MediaDevices.getDisplayMedia.audioSelection_option` ([#31364](https://github.com/mdn/browser-compat-data/pull/31364))
+- `api.WebTransport.getStats.return_object_property_atSendCapacity` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_bytesAcknowledged` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_bytesLost` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_bytesReceived` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_bytesSent` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_datagrams` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_datagrams_droppedIncoming` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_datagrams_expiredIncoming` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_datagrams_expiredOutgoing` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_datagrams_lostOutgoing` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_estimatedSendRate` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_minRtt` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_packetsLost` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_packetsReceived` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_packetsSent` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_rttVariation` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `api.WebTransport.getStats.return_object_property_smoothedRtt` ([#30695](https://github.com/mdn/browser-compat-data/pull/30695))
+- `browsers.chrome_android.releases.162` ([#31392](https://github.com/mdn/browser-compat-data/pull/31392))
+- `browsers.chrome.releases.162` ([#31392](https://github.com/mdn/browser-compat-data/pull/31392))
+- `browsers.firefox_android.releases.165` ([#31401](https://github.com/mdn/browser-compat-data/pull/31401))
+- `browsers.firefox.releases.165` ([#31401](https://github.com/mdn/browser-compat-data/pull/31401))
+- `browsers.opera.releases.144` ([#31392](https://github.com/mdn/browser-compat-data/pull/31392))
+- `browsers.webview_android.releases.162` ([#31392](https://github.com/mdn/browser-compat-data/pull/31392))
+- `css.selectors.host.has_compound_selector` ([#31377](https://github.com/mdn/browser-compat-data/pull/31377))
+- `css.types.text-edge.ideographic` ([#31389](https://github.com/mdn/browser-compat-data/pull/31389))
+- `css.types.text-edge.ideographic-ink` ([#31389](https://github.com/mdn/browser-compat-data/pull/31389))
+- `html.elements.iframe.allow.local-network` ([#30833](https://github.com/mdn/browser-compat-data/pull/30833))
+- `html.elements.iframe.allow.loopback-network` ([#30833](https://github.com/mdn/browser-compat-data/pull/30833))
+- `mathml.global_attributes.drawable` ([#31158](https://github.com/mdn/browser-compat-data/pull/31158))
+- `svg.global_attributes.drawable` ([#31158](https://github.com/mdn/browser-compat-data/pull/31158))
+
+### Statistics
+
+- 20 contributors have changed 143 files with 2,139 additions and 540 deletions in 39 commits ([`v8.1.12...v8.1.13`](https://github.com/mdn/browser-compat-data/compare/v8.1.12...v8.1.13))
+- 21,370 total features
+- 1,302 total contributors
+- 5,798 total stargazers
+
 ## [v8.1.12](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.12)
 
 December 3, 2026
