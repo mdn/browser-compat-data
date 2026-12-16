@@ -1,14 +1,20 @@
 {
   "css": {
-    "properties": {
-      "background-repeat-x": {
+    "selectors": {
+      "overscroll-open": {
         "__compat": {
-          "mdn_url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-repeat-x",
-          "spec_url": "https://drafts.csswg.org/css-backgrounds-4/#background-repeat-longhands",
+          "description": "`::overscroll-open`",
+          "spec_url": "https://drafts.csswg.org/css-overscroll-2/#selectordef-overscroll-open",
           "support": {
             "chrome": {
-              "version_added": "5",
-              "version_removed": "120"
+              "version_added": "147",
+              "flags": [
+                {
+                  "type": "preference",
+                  "name": "#enable-experimental-web-platform-features",
+                  "value_to_set": "Enabled"
+                }
+              ]
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -20,10 +26,7 @@
             "opera": "mirror",
             "opera_android": "mirror",
             "safari": {
-              "version_added": "5",
-              "version_removed": "15",
-              "partial_implementation": true,
-              "notes": "`CSS.supports('background-repeat-x')` returns `true`, but the property has no effect."
+              "version_added": false
             },
             "safari_ios": "mirror",
             "samsunginternet_android": "mirror",
