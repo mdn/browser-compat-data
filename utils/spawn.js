@@ -1,4 +1,4 @@
-import spawn from 'cross-spawn';
+import { spawnSync } from 'cross-spawn';
 
 /** @import {SpawnSyncOptionsWithStringEncoding} from 'node:child_process' */
 
@@ -10,7 +10,7 @@ import spawn from 'cross-spawn';
  * @returns {string} The output from the command
  */
 export default (command, args, opts) => {
-  const result = spawn.sync(command, args, {
+  const result = spawnSync(command, args, {
     ...opts,
     encoding: 'utf8',
     shell: false,
