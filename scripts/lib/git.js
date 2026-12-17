@@ -69,10 +69,71 @@ const getBranchName = () => spawn('git', ['rev-parse', '--abbrev-ref', 'HEAD']);
  */
 const getHashOfHEAD = () => spawn('git', ['rev-parse', 'HEAD']);
 
+/**
+ * Get the name of the remote pointing to the upstream repository
+ * @returns {string} The remote name, or `origin` if there is no such remote
+ */
+const getUpstreamRemote = () =>
+  spawn('git', ['remote', '-v'])
+    .split('\n')
+    .find((line) => line.includes('mdn/browser-compat-data'))
+    ?.split(/\s+/, 2)
+    .at(0) ?? 'origin';
+
+/**
+ * Fetch a git ref if needed, and resolve it to a commit hash
+ * @param {string} ref The ref to fetch and resolve
+ * @param {string} [remote] The remote to fetch from
+ * @returns {string} The commit hash corresponding to the ref
+ */
+const fetchAndResolve = (ref, remote = getUpstreamRemote()) => {
+  /**
+   * Runs `git fetch` for a reference.
+   * @param {string} ref - the reference to fetch.
+   * @returns {string} Combined standard output/error of the command.
+   */
+  const gitFetch = (ref) => spawn('git', ['fetch', remote, ref]);
+
+  /**
+   * Runs `git rev-parse` for a reference.
+   * @param {string} ref - the reference to parse.
+   * @returns {string} Standard output of the command.
+   */
+  const gitRevParse = (ref) => spawn('git', ['rev-parse', ref]);
+
+  if (ref.startsWith('origin/')) {
+    const remoteRef = ref.slice('origin/'.length);
+    gitFetch(remoteRef);
+    return gitRevParse(ref);
+  } else if (ref.startsWith(`${remote}/`)) {
+    const remoteRef = ref.slice(`${remote}/`.length);
+    gitFetch(remoteRef);
+    return gitRevParse(ref);
+  } else if (ref.startsWith('pull/')) {
+    gitFetch(ref);
+    return gitRevParse('FETCH_HEAD');
+  } else if (ref.includes(':')) {
+    const remoteRef = `gh pr view ${ref} --json headRefOid -q '.headRefOid'`;
+    gitFetch(remoteRef);
+    return remoteRef;
+  } else if (/^[0-9a-f]{40}$/.test(ref)) {
+    try {
+      gitRevParse(ref);
+    } catch {
+      gitFetch(ref);
+    }
+    return ref;
+  }
+
+  return gitRevParse(ref);
+};
+
 export {
   getMergeBase,
   getGitDiffStatuses,
   getFileContent,
   getBranchName,
   getHashOfHEAD,
+  getUpstreamRemote,
+  fetchAndResolve,
 };
