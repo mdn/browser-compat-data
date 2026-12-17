@@ -273,6 +273,41 @@
               "deprecated": false
             }
           },
+          "requires_color_interpolation_method": {
+            "__compat": {
+              "description": "Requires `<color-interpolation-method>`",
+              "spec_url": "https://drafts.csswg.org/css-color-5/#color-interpolation-method",
+              "support": {
+                "chrome": {
+                  "version_added": "111",
+                  "version_removed": "145"
+                },
+                "chrome_android": "mirror",
+                "edge": "mirror",
+                "firefox": {
+                  "version_added": "113",
+                  "version_removed": "147"
+                },
+                "firefox_android": "mirror",
+                "oculus": "mirror",
+                "opera": "mirror",
+                "opera_android": "mirror",
+                "safari": {
+                  "version_added": "16.2",
+                  "version_removed": "26.2"
+                },
+                "safari_ios": "mirror",
+                "samsunginternet_android": "mirror",
+                "webview_android": "mirror",
+                "webview_ios": "mirror"
+              },
+              "status": {
+                "experimental": false,
+                "standard_track": true,
+                "deprecated": false
+              }
+            }
+          },
           "variadic_color_arguments": {
             "__compat": {
               "description": "`color-mix()` with one or more color arguments",
@@ -630,6 +665,9 @@
           "__compat": {
             "description": "`hsla()` (HSL color model)",
             "spec_url": "https://drafts.csswg.org/css-color/#funcdef-hsla",
+            "tags": [
+              "web-features:hsl"
+            ],
             "support": {
               "chrome": {
                 "version_added": "1"
@@ -1826,9 +1864,12 @@
                 "edge": "mirror",
                 "firefox": {
                   "version_added": "103",
-                  "notes": "`AccentColor` is a fixed value (blue)."
+                  "notes": "On Linux and macOS, `AccentColor` is the system accent color. On Windows, it is a fixed value (blue). See [bug 1776556](https://bugzil.la/1776556)."
                 },
-                "firefox_android": "mirror",
+                "firefox_android": {
+                  "version_added": "103",
+                  "notes": "`AccentColor` is the system accent color."
+                },
                 "oculus": "mirror",
                 "opera": "mirror",
                 "opera_android": "mirror",
@@ -1866,9 +1907,12 @@
                 "edge": "mirror",
                 "firefox": {
                   "version_added": "103",
-                  "notes": "`AccentColorText` is a fixed value (white)."
+                  "notes": "On Linux and macOS, `AccentColorText` goes with the system accent color. On Windows, it is a fixed value (white). See [bug 1776556](https://bugzil.la/1776556)."
                 },
-                "firefox_android": "mirror",
+                "firefox_android": {
+                  "version_added": "103",
+                  "notes": "`AccentColorText` goes with the system accent color."
+                },
                 "oculus": "mirror",
                 "opera": "mirror",
                 "opera_android": "mirror",

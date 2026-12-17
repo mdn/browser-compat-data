@@ -105,6 +105,7 @@
       },
       "appendHTML": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/ShadowRoot/appendHTML",
           "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-appendhtml",
           "tags": [
             "web-features:html-setters"
@@ -139,6 +140,7 @@
       },
       "appendHTMLUnsafe": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/ShadowRoot/appendHTMLUnsafe",
           "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-appendhtmlunsafe",
           "tags": [
             "web-features:html-setters"
@@ -775,6 +777,7 @@
       },
       "prependHTML": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/ShadowRoot/prependHTML",
           "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-appendhtml",
           "tags": [
             "web-features:html-setters"
@@ -809,6 +812,7 @@
       },
       "prependHTMLUnsafe": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/ShadowRoot/prependHTMLUnsafe",
           "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-appendhtmlunsafe",
           "tags": [
             "web-features:html-setters"
@@ -1061,7 +1065,8 @@
               "chrome_android": "mirror",
               "edge": "mirror",
               "firefox": {
-                "version_added": false
+                "version_added": "preview",
+                "impl_url": "https://bugzil.la/2074433"
               },
               "firefox_android": "mirror",
               "oculus": "mirror",
@@ -1149,23 +1154,79 @@
             "standard_track": true,
             "deprecated": false
           }
+        },
+        "manual": {
+          "__compat": {
+            "spec_url": "https://dom.spec.whatwg.org/#shadowroot-slot-assignment",
+            "support": {
+              "chrome": {
+                "version_added": "86"
+              },
+              "chrome_android": "mirror",
+              "edge": "mirror",
+              "firefox": {
+                "version_added": "92"
+              },
+              "firefox_android": "mirror",
+              "oculus": "mirror",
+              "opera": "mirror",
+              "opera_android": "mirror",
+              "safari": {
+                "version_added": "16.4"
+              },
+              "safari_ios": "mirror",
+              "samsunginternet_android": "mirror",
+              "webview_android": "mirror",
+              "webview_ios": "mirror"
+            },
+            "status": {
+              "experimental": false,
+              "standard_track": true,
+              "deprecated": false
+            }
+          }
+        },
+        "named": {
+          "__compat": {
+            "spec_url": "https://dom.spec.whatwg.org/#shadowroot-slot-assignment",
+            "support": {
+              "chrome": {
+                "version_added": "102"
+              },
+              "chrome_android": "mirror",
+              "edge": "mirror",
+              "firefox": {
+                "version_added": "92"
+              },
+              "firefox_android": "mirror",
+              "oculus": "mirror",
+              "opera": "mirror",
+              "opera_android": "mirror",
+              "safari": {
+                "version_added": "16.4"
+              },
+              "safari_ios": "mirror",
+              "samsunginternet_android": "mirror",
+              "webview_android": "mirror",
+              "webview_ios": "mirror"
+            },
+            "status": {
+              "experimental": false,
+              "standard_track": true,
+              "deprecated": false
+            }
+          }
         }
       },
       "streamAppendHTML": {
         "__compat": {
+          "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-shadowroot-streamappendhtml",
           "tags": [
             "web-features:html-streaming-setters"
           ],
           "support": {
             "chrome": {
-              "version_added": "148",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "#enable-experimental-web-platform-features",
-                  "value_to_set": "Enabled"
-                }
-              ]
+              "version_added": "157"
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -1186,26 +1247,20 @@
           },
           "status": {
             "experimental": true,
-            "standard_track": false,
+            "standard_track": true,
             "deprecated": false
           }
         }
       },
       "streamAppendHTMLUnsafe": {
         "__compat": {
+          "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-shadowroot-streamappendhtmlunsafe",
           "tags": [
             "web-features:html-streaming-setters"
           ],
           "support": {
             "chrome": {
-              "version_added": "148",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "#enable-experimental-web-platform-features",
-                  "value_to_set": "Enabled"
-                }
-              ]
+              "version_added": "157"
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -1226,26 +1281,20 @@
           },
           "status": {
             "experimental": true,
-            "standard_track": false,
+            "standard_track": true,
             "deprecated": false
           }
         }
       },
       "streamHTML": {
         "__compat": {
+          "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-shadowroot-streamhtml",
           "tags": [
             "web-features:html-streaming-setters"
           ],
           "support": {
             "chrome": {
-              "version_added": "148",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "#enable-experimental-web-platform-features",
-                  "value_to_set": "Enabled"
-                }
-              ]
+              "version_added": "157"
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -1266,26 +1315,20 @@
           },
           "status": {
             "experimental": true,
-            "standard_track": false,
+            "standard_track": true,
             "deprecated": false
           }
         }
       },
       "streamHTMLUnsafe": {
         "__compat": {
+          "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-shadowroot-streamhtmlunsafe",
           "tags": [
             "web-features:html-streaming-setters"
           ],
           "support": {
             "chrome": {
-              "version_added": "148",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "#enable-experimental-web-platform-features",
-                  "value_to_set": "Enabled"
-                }
-              ]
+              "version_added": "157"
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -1306,26 +1349,20 @@
           },
           "status": {
             "experimental": true,
-            "standard_track": false,
+            "standard_track": true,
             "deprecated": false
           }
         }
       },
       "streamPrependHTML": {
         "__compat": {
+          "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-shadowroot-streamprependhtml",
           "tags": [
             "web-features:html-streaming-setters"
           ],
           "support": {
             "chrome": {
-              "version_added": "148",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "#enable-experimental-web-platform-features",
-                  "value_to_set": "Enabled"
-                }
-              ]
+              "version_added": "157"
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -1346,26 +1383,20 @@
           },
           "status": {
             "experimental": true,
-            "standard_track": false,
+            "standard_track": true,
             "deprecated": false
           }
         }
       },
       "streamPrependHTMLUnsafe": {
         "__compat": {
+          "spec_url": "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-shadowroot-streamprependhtmlunsafe",
           "tags": [
             "web-features:html-streaming-setters"
           ],
           "support": {
             "chrome": {
-              "version_added": "148",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "#enable-experimental-web-platform-features",
-                  "value_to_set": "Enabled"
-                }
-              ]
+              "version_added": "157"
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -1386,7 +1417,7 @@
           },
           "status": {
             "experimental": true,
-            "standard_track": false,
+            "standard_track": true,
             "deprecated": false
           }
         }

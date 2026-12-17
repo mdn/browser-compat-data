@@ -24,6 +24,7 @@ Here is the list of well-known contexts:
 | `context_block`             | Supported in block layout                |
 | `context_flex`              | Supported in flex layout                 |
 | `context_grid`              | Supported in grid layout                 |
+| `context_inline`            | Supported in inline layout               |
 | `context_multicol`          | Supported in multi-column layout         |
 | `context_paged`             | Supported in paged media                 |
 | `context_position_absolute` | Supported in absolutely-positioned boxes |
