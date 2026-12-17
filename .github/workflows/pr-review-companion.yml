@@ -53,6 +53,18 @@ jobs:
         env:
           FORCE_COLOR: 3
 
+      - name: Summarize changes
+        id: summary
+        run: |
+          # A failure only omits the summary, the comment is still posted.
+          MARKDOWN=$(npm run --silent diff:summary -- "$PR_NUMBER") || MARKDOWN=""
+          DELIMITER="EOF_$(openssl rand -hex 16)"
+          {
+            echo "markdown<<$DELIMITER"
+            echo "$MARKDOWN"
+            echo "$DELIMITER"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Determine job url
         id: job
         run: |
@@ -89,4 +101,6 @@ jobs:
 
             [1]: ${{ steps.job.outputs.JOB_URL }}#step:5:1
             [2]: ${{ steps.job.outputs.JOB_URL }}#step:7:1
+
+            ${{ steps.summary.outputs.markdown }}
           GITHUB_TOKEN: ${{ github.token }}
