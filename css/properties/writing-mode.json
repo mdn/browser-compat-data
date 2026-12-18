@@ -419,6 +419,7 @@
         "vertical_oriented_form_controls": {
           "__compat": {
             "description": "Vertically-oriented form controls",
+            "spec_url": "https://drafts.csswg.org/css-writing-modes/#block-flow:~:text=orient%2E-,However,content,-%2E",
             "tags": [
               "web-features:vertical-form-controls"
             ],
@@ -444,7 +445,8 @@
               "chrome_android": "mirror",
               "edge": "mirror",
               "firefox": {
-                "version_added": "120"
+                "version_added": "43",
+                "notes": "Before Firefox 161, the `<progress>` and `<meter>` elements are oriented with lower values at the physical bottom of the control and higher values at the top, following a previous version of the specification. From Firefox 161, the elements are oriented with the lower values at the inline start and higher values at the inline end, matching both a revised specification and other browsers (see [bug 2084964](https://bugzil.la/2084964))."
               },
               "firefox_android": "mirror",
               "oculus": "mirror",
@@ -468,7 +470,7 @@
             },
             "status": {
               "experimental": false,
-              "standard_track": false,
+              "standard_track": true,
               "deprecated": false
             }
           }
