@@ -2079,17 +2079,16 @@
               ],
               "safari": {
                 "version_added": "16",
-                "notes": "Does not take page zoom into account, so zooming the page neither changes the value nor fires a `change` event for `resolution` media queries. Since Safari 26.4, `window.devicePixelRatio` does take page zoom into account, so a media query built from it (such as `(resolution: 2.3dppx)`) does not match while the page is zoomed. See [bug 317839](https://webkit.org/b/317839)."
+                "notes": "`resolution` ignores page zoom: zooming the page does not change which `resolution` queries match, and fires no `change` event on their `MediaQueryList`. In Safari 26.4 and later, `window.devicePixelRatio` includes page zoom, so a `resolution` query built from `devicePixelRatio` does not match while the page is zoomed. See [bug 317839](https://webkit.org/b/317839)."
               },
               "safari_ios": {
-                "version_added": "16",
-                "notes": "Does not take page zoom into account, so zooming the page neither changes the value nor fires a `change` event for `resolution` media queries. See [bug 317839](https://webkit.org/b/317839)."
+                "version_added": "16"
               },
               "samsunginternet_android": "mirror",
               "webview_android": "mirror",
               "webview_ios": {
                 "version_added": "16",
-                "notes": "Does not take page zoom (`pageZoom`) into account, so zooming the page neither changes the value nor fires a `change` event for `resolution` media queries. Since WebView on iOS 26.4, `window.devicePixelRatio` does take page zoom into account, so a media query built from it (such as `(resolution: 6dppx)`) does not match while the page is zoomed. See [bug 317839](https://webkit.org/b/317839)."
+                "notes": "`resolution` ignores page zoom set with the `WKWebView` `pageZoom` property: changing it does not change which `resolution` queries match, and fires no `change` event on their `MediaQueryList`. In WebView on iOS 26.4 and later, `window.devicePixelRatio` includes this page zoom, so a `resolution` query built from `devicePixelRatio` does not match while the page is zoomed. See [bug 317839](https://webkit.org/b/317839)."
               }
             },
             "status": {
