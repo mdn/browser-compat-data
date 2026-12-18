@@ -198,28 +198,14 @@
                   "notes": "The property is recognized, but the filter has no effect."
                 },
                 "opera": "mirror",
-                "safari": [
-                  {
-                    "version_added": "18"
-                  },
-                  {
-                    "version_added": "14",
-                    "version_removed": "18",
-                    "partial_implementation": true,
-                    "notes": "Filtering by `windowId` doesn't work when a tab is moved from one window to another."
-                  }
-                ],
-                "safari_ios": [
-                  {
-                    "version_added": "18"
-                  },
-                  {
-                    "version_added": "15",
-                    "version_removed": "18",
-                    "partial_implementation": true,
-                    "notes": "Filtering by `windowId` doesn't work when a tab is moved from one window to another."
-                  }
-                ]
+                "safari": {
+                  "version_added": "14",
+                  "notes": "Before Safari 18, filtering by `windowId` doesn't work when a tab is moved from one window to another."
+                },
+                "safari_ios": {
+                  "version_added": "15",
+                  "notes": "Before Safari on iOS 18, filtering by `windowId` doesn't work when a tab is moved from one window to another."
+                }
               }
             }
           }
@@ -249,34 +235,18 @@
                 "version_added": "48"
               },
               "opera": "mirror",
-              "safari": [
-                {
-                  "version_added": "18",
-                  "impl_url": "https://webkit.org/b/315916",
-                  "partial_implementation": true,
-                  "notes": "Returns `true` in content scripts in private tabs, but always returns `false` in extension pages."
-                },
-                {
-                  "version_added": "14",
-                  "version_removed": "18",
-                  "partial_implementation": true,
-                  "notes": "Always returns `false`."
-                }
-              ],
-              "safari_ios": [
-                {
-                  "version_added": "18",
-                  "impl_url": "https://webkit.org/b/315916",
-                  "partial_implementation": true,
-                  "notes": "Returns `true` in content scripts in private tabs, but always returns `false` in extension pages."
-                },
-                {
-                  "version_added": "15",
-                  "version_removed": "18",
-                  "partial_implementation": true,
-                  "notes": "Always returns `false`."
-                }
-              ]
+              "safari": {
+                "version_added": "14",
+                "impl_url": "https://webkit.org/b/315916",
+                "partial_implementation": true,
+                "notes": "Always returns `false` in extension pages. From Safari 18, returns `true` in content scripts in private tabs; before Safari 18, returns `false` there too."
+              },
+              "safari_ios": {
+                "version_added": "15",
+                "impl_url": "https://webkit.org/b/315916",
+                "partial_implementation": true,
+                "notes": "Always returns `false` in extension pages. From Safari on iOS 18, returns `true` in content scripts in private tabs; before Safari on iOS 18, returns `false` there too."
+              }
             }
           }
         },
