@@ -11,7 +11,8 @@
           ],
           "support": {
             "chrome": {
-              "version_added": "135"
+              "version_added": "135",
+              "notes": "Before Chrome 154, the scroll marker group always has the `tablist` role and its scroll markers have the `tab` role. From Chrome 154, it operates in links mode (`navigation` and `link` roles) unless the `scroll-marker-group` property includes the `tabs` keyword. See [bug 425931511](https://crbug.com/425931511)."
             },
             "chrome_android": "mirror",
             "edge": "mirror",
@@ -34,41 +35,6 @@
             "experimental": true,
             "standard_track": true,
             "deprecated": false
-          }
-        },
-        "tabs_default": {
-          "__compat": {
-            "description": "Behaves as tabs by default",
-            "tags": [
-              "web-features:scroll-markers"
-            ],
-            "support": {
-              "chrome": {
-                "version_added": "135",
-                "version_removed": "154"
-              },
-              "chrome_android": "mirror",
-              "edge": "mirror",
-              "firefox": {
-                "version_added": false
-              },
-              "firefox_android": "mirror",
-              "oculus": "mirror",
-              "opera": "mirror",
-              "opera_android": "mirror",
-              "safari": {
-                "version_added": false
-              },
-              "safari_ios": "mirror",
-              "samsunginternet_android": "mirror",
-              "webview_android": "mirror",
-              "webview_ios": "mirror"
-            },
-            "status": {
-              "experimental": true,
-              "standard_track": false,
-              "deprecated": false
-            }
           }
         }
       }
