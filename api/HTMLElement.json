@@ -49,6 +49,9 @@
         "__compat": {
           "description": "`HTMLElement()` constructor",
           "spec_url": "https://html.spec.whatwg.org/multipage/dom.html#htmlelement",
+          "tags": [
+            "web-features:customized-built-in-elements"
+          ],
           "support": {
             "chrome": {
               "version_added": "67"
@@ -1036,7 +1039,7 @@
             },
             "firefox": {
               "version_added": "9",
-              "notes": "The `drag` event handler receives a `DragEvent` whose coordinate properties (`clientX`/`clientY`, `pageX`/`pageY`, `screenX`/`screenY`) are always `0`. See [bug 505521](https://bugzil.la/505521)."
+              "notes": "Before Firefox 163, the coordinate properties of the `drag` event (`clientX`/`clientY`, `pageX`/`pageY`, `screenX`/`screenY`) don't follow the pointer. Every `drag` event reports the position of the top-left corner of the browser's content area. See [bug 505521](https://bugzil.la/505521)."
             },
             "firefox_android": "mirror",
             "ie": {
@@ -2696,6 +2699,44 @@
               "standard_track": true,
               "deprecated": false
             }
+          }
+        }
+      },
+      "scrollParent": {
+        "__compat": {
+          "spec_url": "https://drafts.csswg.org/cssom-view/#dom-htmlelement-scrollparent",
+          "support": {
+            "chrome": {
+              "version_added": "139",
+              "flags": [
+                {
+                  "type": "preference",
+                  "name": "#enable-experimental-web-platform-features",
+                  "value_to_set": "Enabled"
+                }
+              ]
+            },
+            "chrome_android": "mirror",
+            "edge": "mirror",
+            "firefox": {
+              "version_added": false
+            },
+            "firefox_android": "mirror",
+            "oculus": "mirror",
+            "opera": "mirror",
+            "opera_android": "mirror",
+            "safari": {
+              "version_added": false
+            },
+            "safari_ios": "mirror",
+            "samsunginternet_android": "mirror",
+            "webview_android": "mirror",
+            "webview_ios": "mirror"
+          },
+          "status": {
+            "experimental": true,
+            "standard_track": true,
+            "deprecated": false
           }
         }
       },
