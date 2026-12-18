@@ -1,5 +1,24 @@
 # @mdn/browser-compat-data release notes
 
+## [v8.1.15](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.15)
+
+December 18, 2026
+
+### Additions
+
+- `api.SharedStorage.@@asyncIterator` ([#31366](https://github.com/mdn/browser-compat-data/pull/31366))
+- `api.SharedStorage.length` ([#31366](https://github.com/mdn/browser-compat-data/pull/31366))
+- `api.SharedStorage.remainingBudget` ([#31366](https://github.com/mdn/browser-compat-data/pull/31366))
+- `css.properties.scroll-marker-group.links` ([#31462](https://github.com/mdn/browser-compat-data/pull/31462))
+- `css.properties.scroll-marker-group.tabs` ([#31462](https://github.com/mdn/browser-compat-data/pull/31462))
+
+### Statistics
+
+- 4 contributors have changed 10 files with 428 additions and 411 deletions in 9 commits ([`v8.1.14...v8.1.15`](https://github.com/mdn/browser-compat-data/compare/v8.1.14...v8.1.15))
+- 21,482 total features
+- 1,305 total contributors
+- 5,801 total stargazers
+
 ## [v8.1.14](https://github.com/mdn/browser-compat-data/releases/tag/v8.1.14)
 
 December 17, 2026
