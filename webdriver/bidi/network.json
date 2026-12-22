@@ -38,9 +38,7 @@
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-addDataCollector",
             "support": {
               "chrome": {
-                "version_added": "140",
-                "partial_implementation": true,
-                "notes": "Basic support"
+                "version_added": "140"
               },
               "chrome_android": "mirror",
               "edge": "mirror",
@@ -163,13 +161,45 @@
                 "deprecated": false
               }
             },
+            "request": {
+              "__compat": {
+                "description": "`\"request\"`",
+                "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-value-networkdatatype-request",
+                "support": {
+                  "chrome": {
+                    "version_added": "140"
+                  },
+                  "chrome_android": "mirror",
+                  "edge": "mirror",
+                  "firefox": {
+                    "version_added": "146"
+                  },
+                  "firefox_android": "mirror",
+                  "oculus": "mirror",
+                  "opera": "mirror",
+                  "opera_android": "mirror",
+                  "safari": {
+                    "version_added": false
+                  },
+                  "safari_ios": "mirror",
+                  "samsunginternet_android": "mirror",
+                  "webview_android": "mirror",
+                  "webview_ios": "mirror"
+                },
+                "status": {
+                  "experimental": false,
+                  "standard_track": true,
+                  "deprecated": false
+                }
+              }
+            },
             "response": {
               "__compat": {
                 "description": "`\"response\"`",
                 "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-value-networkdatatype-response",
                 "support": {
                   "chrome": {
-                    "version_added": false
+                    "version_added": "140"
                   },
                   "chrome_android": "mirror",
                   "edge": "mirror",
@@ -189,7 +219,7 @@
                   "webview_ios": "mirror"
                 },
                 "status": {
-                  "experimental": true,
+                  "experimental": false,
                   "standard_track": true,
                   "deprecated": false
                 }
@@ -202,7 +232,7 @@
               "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networkadddatacollectorparameters-maxencodeddatasize",
               "support": {
                 "chrome": {
-                  "version_added": false
+                  "version_added": "142"
                 },
                 "chrome_android": "mirror",
                 "edge": "mirror",
@@ -222,7 +252,7 @@
                 "webview_ios": "mirror"
               },
               "status": {
-                "experimental": true,
+                "experimental": false,
                 "standard_track": true,
                 "deprecated": false
               }
@@ -264,6 +294,7 @@
         "addIntercept": {
           "__compat": {
             "description": "`network.addIntercept` command",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/addIntercept",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-addIntercept",
             "support": {
               "chrome": {
@@ -704,7 +735,7 @@
               "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networkbaseparameters-usercontext",
               "support": {
                 "chrome": {
-                  "version_added": false
+                  "version_added": "155"
                 },
                 "chrome_android": "mirror",
                 "edge": "mirror",
@@ -724,7 +755,7 @@
                 "webview_ios": "mirror"
               },
               "status": {
-                "experimental": true,
+                "experimental": false,
                 "standard_track": true,
                 "deprecated": false
               }
@@ -734,6 +765,7 @@
         "beforeRequestSent_event": {
           "__compat": {
             "description": "`network.beforeRequestSent` event",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/beforeRequestSent",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#event-network-beforeSendRequest",
             "support": {
               "chrome": {
@@ -741,11 +773,17 @@
               },
               "chrome_android": "mirror",
               "edge": "mirror",
-              "firefox": {
-                "version_added": "110",
-                "partial_implementation": true,
-                "notes": "Basic support (see [bug 1790366](https://bugzil.la/1790366))"
-              },
+              "firefox": [
+                {
+                  "version_added": "129"
+                },
+                {
+                  "version_added": "110",
+                  "version_removed": "129",
+                  "partial_implementation": true,
+                  "notes": "Basic support (see [bug 1790366](https://bugzil.la/1790366))"
+                }
+              ],
               "firefox_android": "mirror",
               "oculus": "mirror",
               "opera": "mirror",
@@ -1029,7 +1067,7 @@
               "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networkbaseparameters-usercontext",
               "support": {
                 "chrome": {
-                  "version_added": false
+                  "version_added": "155"
                 },
                 "chrome_android": "mirror",
                 "edge": "mirror",
@@ -1049,7 +1087,7 @@
                 "webview_ios": "mirror"
               },
               "status": {
-                "experimental": true,
+                "experimental": false,
                 "standard_track": true,
                 "deprecated": false
               }
@@ -1059,6 +1097,7 @@
         "continueRequest": {
           "__compat": {
             "description": "`network.continueRequest` command",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/continueRequest",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-continueRequest",
             "support": {
               "chrome": {
@@ -1589,7 +1628,7 @@
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-disownData",
             "support": {
               "chrome": {
-                "version_added": "126"
+                "version_added": "140"
               },
               "chrome_android": "mirror",
               "edge": "mirror",
@@ -1683,7 +1722,7 @@
                 "description": "`\"request\"`",
                 "support": {
                   "chrome": {
-                    "version_added": false
+                    "version_added": "143"
                   },
                   "chrome_android": "mirror",
                   "edge": "mirror",
@@ -1703,7 +1742,7 @@
                   "webview_ios": "mirror"
                 },
                 "status": {
-                  "experimental": true,
+                  "experimental": false,
                   "standard_track": false,
                   "deprecated": false
                 }
@@ -1715,7 +1754,7 @@
                 "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-value-networkdatatype-response",
                 "support": {
                   "chrome": {
-                    "version_added": false
+                    "version_added": "140"
                   },
                   "chrome_android": "mirror",
                   "edge": "mirror",
@@ -1735,7 +1774,7 @@
                   "webview_ios": "mirror"
                 },
                 "status": {
-                  "experimental": true,
+                  "experimental": false,
                   "standard_track": true,
                   "deprecated": false
                 }
@@ -1778,6 +1817,7 @@
         "failRequest": {
           "__compat": {
             "description": "`network.failRequest` command",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/failRequest",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-failRequest",
             "support": {
               "chrome": {
@@ -1843,6 +1883,7 @@
         "fetchError_event": {
           "__compat": {
             "description": "`network.fetchError` event",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/fetchError",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#event-network-fetchError",
             "support": {
               "chrome": {
@@ -1851,9 +1892,7 @@
               "chrome_android": "mirror",
               "edge": "mirror",
               "firefox": {
-                "version_added": "123",
-                "partial_implementation": true,
-                "notes": "Basic support (see [bug 1790373](https://bugzil.la/1790373))"
+                "version_added": "123"
               },
               "firefox_android": "mirror",
               "oculus": "mirror",
@@ -1917,7 +1956,8 @@
                 "chrome_android": "mirror",
                 "edge": "mirror",
                 "firefox": {
-                  "version_added": false
+                  "version_added": false,
+                  "impl_url": "https://bugzil.la/1873037"
                 },
                 "firefox_android": "mirror",
                 "oculus": "mirror",
@@ -2138,7 +2178,7 @@
               "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networkbaseparameters-usercontext",
               "support": {
                 "chrome": {
-                  "version_added": false
+                  "version_added": "155"
                 },
                 "chrome_android": "mirror",
                 "edge": "mirror",
@@ -2158,7 +2198,7 @@
                 "webview_ios": "mirror"
               },
               "status": {
-                "experimental": true,
+                "experimental": false,
                 "standard_track": true,
                 "deprecated": false
               }
@@ -2171,7 +2211,7 @@
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-getData",
             "support": {
               "chrome": {
-                "version_added": "126"
+                "version_added": "140"
               },
               "chrome_android": "mirror",
               "edge": "mirror",
@@ -2737,7 +2777,7 @@
                 "chrome_android": "mirror",
                 "edge": "mirror",
                 "firefox": {
-                  "version_added": false
+                  "version_added": "143"
                 },
                 "firefox_android": "mirror",
                 "oculus": "mirror",
@@ -2752,7 +2792,7 @@
                 "webview_ios": "mirror"
               },
               "status": {
-                "experimental": true,
+                "experimental": false,
                 "standard_track": true,
                 "deprecated": false
               }
@@ -2762,6 +2802,7 @@
         "removeIntercept": {
           "__compat": {
             "description": "`network.removeIntercept` command",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/removeIntercept",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-removeIntercept",
             "support": {
               "chrome": {
@@ -2827,6 +2868,7 @@
         "responseCompleted_event": {
           "__compat": {
             "description": "`network.responseCompleted` event",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/responseCompleted",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#event-network-responseCompleted",
             "support": {
               "chrome": {
@@ -2836,11 +2878,17 @@
               },
               "chrome_android": "mirror",
               "edge": "mirror",
-              "firefox": {
-                "version_added": "110",
-                "partial_implementation": true,
-                "notes": "Basic support (see [bug 1790371](https://bugzil.la/1790371))"
-              },
+              "firefox": [
+                {
+                  "version_added": "129"
+                },
+                {
+                  "version_added": "110",
+                  "version_removed": "129",
+                  "partial_implementation": true,
+                  "notes": "Basic support (see [bug 1790371](https://bugzil.la/1790371))"
+                }
+              ],
               "firefox_android": "mirror",
               "oculus": "mirror",
               "opera": "mirror",
@@ -3126,7 +3174,7 @@
               "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networkbaseparameters-usercontext",
               "support": {
                 "chrome": {
-                  "version_added": false
+                  "version_added": "155"
                 },
                 "chrome_android": "mirror",
                 "edge": "mirror",
@@ -3146,7 +3194,7 @@
                 "webview_ios": "mirror"
               },
               "status": {
-                "experimental": true,
+                "experimental": false,
                 "standard_track": true,
                 "deprecated": false
               }
@@ -3156,6 +3204,7 @@
         "responseStarted_event": {
           "__compat": {
             "description": "`network.responseStarted` event",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/responseStarted",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#event-network-responseStarted",
             "support": {
               "chrome": {
@@ -3165,11 +3214,17 @@
               },
               "chrome_android": "mirror",
               "edge": "mirror",
-              "firefox": {
-                "version_added": "110",
-                "partial_implementation": true,
-                "notes": "Basic support (see [bug 1790369](https://bugzil.la/1790369))"
-              },
+              "firefox": [
+                {
+                  "version_added": "129"
+                },
+                {
+                  "version_added": "110",
+                  "version_removed": "129",
+                  "partial_implementation": true,
+                  "notes": "Basic support (see [bug 1790369](https://bugzil.la/1790369))"
+                }
+              ],
               "firefox_android": "mirror",
               "oculus": "mirror",
               "opera": "mirror",
@@ -3455,7 +3510,7 @@
               "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networkbaseparameters-usercontext",
               "support": {
                 "chrome": {
-                  "version_added": false
+                  "version_added": "155"
                 },
                 "chrome_android": "mirror",
                 "edge": "mirror",
@@ -3475,7 +3530,7 @@
                 "webview_ios": "mirror"
               },
               "status": {
-                "experimental": true,
+                "experimental": false,
                 "standard_track": true,
                 "deprecated": false
               }
@@ -3485,6 +3540,7 @@
         "setCacheBehavior": {
           "__compat": {
             "description": "`network.setCacheBehavior` command",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/setCacheBehavior",
             "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-setCacheBehavior",
             "support": {
               "chrome": {
@@ -3584,6 +3640,8 @@
         "setExtraHeaders": {
           "__compat": {
             "description": "`network.setExtraHeaders` command",
+            "mdn_url": "https://developer.mozilla.org/docs/Web/WebDriver/Reference/BiDi/Modules/network/setExtraHeaders",
+            "spec_url": "https://w3c.github.io/webdriver-bidi/#command-network-setExtraHeaders",
             "support": {
               "chrome": {
                 "version_added": "141"
@@ -3608,13 +3666,14 @@
             },
             "status": {
               "experimental": false,
-              "standard_track": false,
+              "standard_track": true,
               "deprecated": false
             }
           },
           "contexts_parameter": {
             "__compat": {
               "description": "`contexts` parameter",
+              "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networksetextraheadersparameters-contexts",
               "support": {
                 "chrome": {
                   "version_added": "141"
@@ -3638,7 +3697,7 @@
               },
               "status": {
                 "experimental": false,
-                "standard_track": false,
+                "standard_track": true,
                 "deprecated": false
               }
             }
@@ -3646,17 +3705,26 @@
           "headers_parameter": {
             "__compat": {
               "description": "`headers` parameter",
+              "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networksetextraheadersparameters-headers",
               "support": {
                 "chrome": {
-                  "version_added": "141"
+                  "version_added": "141",
+                  "partial_implementation": true,
+                  "notes": "Basic support"
                 },
                 "chrome_android": "mirror",
                 "edge": "mirror",
-                "firefox": {
-                  "version_added": "146",
-                  "partial_implementation": true,
-                  "notes": "Fails to set Unicode headers ([bug 1994996](https://bugzil.la/1994996))"
-                },
+                "firefox": [
+                  {
+                    "version_added": "150"
+                  },
+                  {
+                    "version_added": "146",
+                    "version_removed": "150",
+                    "partial_implementation": true,
+                    "notes": "Before Firefox 150, Unicode headers could not be set."
+                  }
+                ],
                 "firefox_android": "mirror",
                 "oculus": "mirror",
                 "opera": "mirror",
@@ -3671,7 +3739,7 @@
               },
               "status": {
                 "experimental": false,
-                "standard_track": false,
+                "standard_track": true,
                 "deprecated": false
               }
             }
@@ -3679,6 +3747,7 @@
           "userContexts_parameter": {
             "__compat": {
               "description": "`userContexts` parameter",
+              "spec_url": "https://w3c.github.io/webdriver-bidi/#cddl-key-networksetextraheadersparameters-usercontexts",
               "support": {
                 "chrome": {
                   "version_added": "141"
@@ -3702,7 +3771,7 @@
               },
               "status": {
                 "experimental": false,
-                "standard_track": false,
+                "standard_track": true,
                 "deprecated": false
               }
             }

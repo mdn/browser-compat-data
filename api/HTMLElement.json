@@ -45,6 +45,41 @@
           "deprecated": false
         }
       },
+      "HTMLElement": {
+        "__compat": {
+          "description": "`HTMLElement()` constructor",
+          "spec_url": "https://html.spec.whatwg.org/multipage/dom.html#htmlelement",
+          "tags": [
+            "web-features:customized-built-in-elements"
+          ],
+          "support": {
+            "chrome": {
+              "version_added": "67"
+            },
+            "chrome_android": "mirror",
+            "edge": "mirror",
+            "firefox": {
+              "version_added": "63"
+            },
+            "firefox_android": "mirror",
+            "oculus": "mirror",
+            "opera": "mirror",
+            "opera_android": "mirror",
+            "safari": {
+              "version_added": false
+            },
+            "safari_ios": "mirror",
+            "samsunginternet_android": "mirror",
+            "webview_android": "mirror",
+            "webview_ios": "mirror"
+          },
+          "status": {
+            "experimental": false,
+            "standard_track": true,
+            "deprecated": false
+          }
+        }
+      },
       "accessKey": {
         "__compat": {
           "mdn_url": "https://developer.mozilla.org/docs/Web/API/HTMLElement/accessKey",
@@ -213,8 +248,7 @@
             "chrome_android": "mirror",
             "edge": "mirror",
             "firefox": {
-              "version_added": "preview",
-              "impl_url": "https://bugzil.la/1278697"
+              "version_added": "161"
             },
             "firefox_android": "mirror",
             "oculus": "mirror",
@@ -711,6 +745,7 @@
       },
       "containerTiming": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/HTMLElement/containerTiming",
           "spec_url": "https://w3c.github.io/container-timing/#dom-htmlelement-containertiming",
           "tags": [
             "web-features:container-timing"
@@ -760,6 +795,7 @@
       },
       "containerTimingIgnore": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/HTMLElement/containerTimingIgnore",
           "spec_url": "https://w3c.github.io/container-timing/#dom-htmlelement-containertimingignore",
           "tags": [
             "web-features:container-timing"
@@ -941,7 +977,7 @@
           "mdn_url": "https://developer.mozilla.org/docs/Web/API/HTMLElement/dir",
           "spec_url": "https://html.spec.whatwg.org/multipage/dom.html#dom-dir",
           "tags": [
-            "web-features:dom"
+            "web-features:dir"
           ],
           "support": {
             "chrome": {
@@ -1003,7 +1039,7 @@
             },
             "firefox": {
               "version_added": "9",
-              "notes": "The `drag` event handler receives a `DragEvent` whose coordinate properties (`clientX`/`clientY`, `pageX`/`pageY`, `screenX`/`screenY`) are always `0`. See [bug 505521](https://bugzil.la/505521)."
+              "notes": "Before Firefox 163, the coordinate properties of the `drag` event (`clientX`/`clientY`, `pageX`/`pageY`, `screenX`/`screenY`) don't follow the pointer. Every `drag` event reports the position of the top-left corner of the browser's content area. See [bug 505521](https://bugzil.la/505521)."
             },
             "firefox_android": "mirror",
             "ie": {
@@ -1655,6 +1691,9 @@
       },
       "focusGroup": {
         "__compat": {
+          "tags": [
+            "web-features:focusgroup"
+          ],
           "support": {
             "chrome": {
               "version_added": "150"
@@ -1685,6 +1724,9 @@
       },
       "focusGroupStart": {
         "__compat": {
+          "tags": [
+            "web-features:focusgroup"
+          ],
           "support": {
             "chrome": {
               "version_added": "150"
@@ -1715,6 +1757,7 @@
       },
       "headingOffset": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/HTMLElement/headingOffset",
           "spec_url": "https://html.spec.whatwg.org/multipage/dom.html#dom-headingoffset",
           "tags": [
             "web-features:heading-offset"
@@ -1735,22 +1778,14 @@
             "chrome_android": "mirror",
             "edge": "mirror",
             "firefox": {
-              "version_added": "preview",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "dom.headingoffset.enabled",
-                  "value_to_set": "true"
-                }
-              ],
-              "impl_url": "https://bugzil.la/1974383"
+              "version_added": "162"
             },
             "firefox_android": "mirror",
             "oculus": "mirror",
             "opera": "mirror",
             "opera_android": "mirror",
             "safari": {
-              "version_added": false
+              "version_added": "27.3"
             },
             "safari_ios": "mirror",
             "samsunginternet_android": "mirror",
@@ -1758,7 +1793,7 @@
             "webview_ios": "mirror"
           },
           "status": {
-            "experimental": true,
+            "experimental": false,
             "standard_track": true,
             "deprecated": false
           }
@@ -1766,6 +1801,7 @@
       },
       "headingReset": {
         "__compat": {
+          "mdn_url": "https://developer.mozilla.org/docs/Web/API/HTMLElement/headingReset",
           "spec_url": "https://html.spec.whatwg.org/multipage/dom.html#dom-headingreset",
           "tags": [
             "web-features:heading-offset"
@@ -1786,22 +1822,14 @@
             "chrome_android": "mirror",
             "edge": "mirror",
             "firefox": {
-              "version_added": "preview",
-              "flags": [
-                {
-                  "type": "preference",
-                  "name": "dom.headingoffset.enabled",
-                  "value_to_set": "true"
-                }
-              ],
-              "impl_url": "https://bugzil.la/1974383"
+              "version_added": "162"
             },
             "firefox_android": "mirror",
             "oculus": "mirror",
             "opera": "mirror",
             "opera_android": "mirror",
             "safari": {
-              "version_added": false
+              "version_added": "27.3"
             },
             "safari_ios": "mirror",
             "samsunginternet_android": "mirror",
@@ -1809,7 +1837,7 @@
             "webview_ios": "mirror"
           },
           "status": {
-            "experimental": true,
+            "experimental": false,
             "standard_track": true,
             "deprecated": false
           }
@@ -2661,7 +2689,7 @@
               "opera": "mirror",
               "opera_android": "mirror",
               "safari": {
-                "version_added": "preview"
+                "version_added": "27.3"
               },
               "safari_ios": "mirror",
               "samsunginternet_android": "mirror",
@@ -2673,6 +2701,44 @@
               "standard_track": true,
               "deprecated": false
             }
+          }
+        }
+      },
+      "scrollParent": {
+        "__compat": {
+          "spec_url": "https://drafts.csswg.org/cssom-view/#dom-htmlelement-scrollparent",
+          "support": {
+            "chrome": {
+              "version_added": "139",
+              "flags": [
+                {
+                  "type": "preference",
+                  "name": "#enable-experimental-web-platform-features",
+                  "value_to_set": "Enabled"
+                }
+              ]
+            },
+            "chrome_android": "mirror",
+            "edge": "mirror",
+            "firefox": {
+              "version_added": false
+            },
+            "firefox_android": "mirror",
+            "oculus": "mirror",
+            "opera": "mirror",
+            "opera_android": "mirror",
+            "safari": {
+              "version_added": false
+            },
+            "safari_ios": "mirror",
+            "samsunginternet_android": "mirror",
+            "webview_android": "mirror",
+            "webview_ios": "mirror"
+          },
+          "status": {
+            "experimental": true,
+            "standard_track": true,
+            "deprecated": false
           }
         }
       },
