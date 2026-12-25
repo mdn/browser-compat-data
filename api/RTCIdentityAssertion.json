@@ -10,11 +10,26 @@
           },
           "chrome_android": "mirror",
           "edge": "mirror",
-          "firefox": {
-            "version_added": "40",
-            "partial_implementation": true,
-            "notes": "The `RTCIdentityAssertion` interface itself is not present, but an object with the same properties is used"
-          },
+          "firefox": [
+            {
+              "version_added": "163",
+              "flags": [
+                {
+                  "type": "preference",
+                  "name": "media.peerconnection.identity",
+                  "value_to_set": "true"
+                }
+              ],
+              "partial_implementation": true,
+              "notes": "The `RTCIdentityAssertion` interface itself is not present, but an object with the same properties is used"
+            },
+            {
+              "version_added": "40",
+              "version_removed": "163",
+              "partial_implementation": true,
+              "notes": "The `RTCIdentityAssertion` interface itself is not present, but an object with the same properties is used"
+            }
+          ],
           "firefox_android": "mirror",
           "oculus": "mirror",
           "opera": "mirror",
@@ -43,9 +58,22 @@
             },
             "chrome_android": "mirror",
             "edge": "mirror",
-            "firefox": {
-              "version_added": "40"
-            },
+            "firefox": [
+              {
+                "version_added": "163",
+                "flags": [
+                  {
+                    "type": "preference",
+                    "name": "media.peerconnection.identity",
+                    "value_to_set": "true"
+                  }
+                ]
+              },
+              {
+                "version_added": "40",
+                "version_removed": "163"
+              }
+            ],
             "firefox_android": "mirror",
             "oculus": "mirror",
             "opera": "mirror",
@@ -75,9 +103,22 @@
             },
             "chrome_android": "mirror",
             "edge": "mirror",
-            "firefox": {
-              "version_added": "40"
-            },
+            "firefox": [
+              {
+                "version_added": "163",
+                "flags": [
+                  {
+                    "type": "preference",
+                    "name": "media.peerconnection.identity",
+                    "value_to_set": "true"
+                  }
+                ]
+              },
+              {
+                "version_added": "40",
+                "version_removed": "163"
+              }
+            ],
             "firefox_android": "mirror",
             "oculus": "mirror",
             "opera": "mirror",
