@@ -1,3 +1,4 @@
+/** @import * as $k$$l$utils$k$js from './utils.js'; */
 /* This file is a part of @mdn/browser-compat-data
  * See LICENSE file for more information. */
 
@@ -24,7 +25,7 @@ import { styleText } from 'node:util';
 import { spawn, walk } from '../../utils/index.js';
 import pluralize from '../lib/pluralize.js';
 
-import { queryPRs, githubAPI } from './utils.js';
+import { filterPullsInBase, queryPRs, githubAPI } from './utils.js';
 
 /**
  * Get stargazers for the repository
@@ -98,10 +99,12 @@ const stats = (start) => {
  * @returns {Set<string>} The authors of the commits
  */
 const getReleaseContributors = (fromDate) => {
-  const prs = queryPRs({
-    json: 'author',
+  /** @type {($k$$l$utils$k$js.MergedPull & {author: {login: string}})[]} */
+  const merged = queryPRs({
+    json: 'number,author,mergedAt,mergeCommit',
     search: `merged:>=${fromDate}`,
   });
+  const prs = filterPullsInBase(merged, { quiet: true });
   return new Set(prs.map((pr) => pr.author.login));
 };
 
