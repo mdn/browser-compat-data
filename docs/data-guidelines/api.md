@@ -71,6 +71,12 @@ Note that APIs available on only _some_ types of workers are not considered glob
 
 This guideline is based on a discussion in [#11518](https://github.com/mdn/browser-compat-data/pull/11518).
 
+## Node.js and Deno
+
+Node.js and Deno support statements are not exhaustive in `api/` data. For Web APIs that these runtimes do not implement, the convention is to omit their `nodejs` or `deno` entry rather than add an explicit `"version_added": false` statement solely to make the runtime list complete. An omitted entry means that no support is recorded and should be treated as unsupported, not as missing research.
+
+This differs from `javascript/` data, where explicit unsupported values are commonly recorded. Add a Node.js or Deno support statement when the runtime implements the feature, including partial support and relevant notes.
+
 ## Constructors
 
 Name a constructor for an API feature the same as the parent feature (unless the constructor doesn't share the name of its parent feature) and have a description with text in the form of `` `Name()` constructor ``.
