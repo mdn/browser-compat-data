@@ -68,6 +68,8 @@ const processApiData = (data, path, errors) => {
       `\`${apiName}()\` constructor`,
       errors,
     );
+  } else if (featureName.endsWith('_static') && !data.description?.trim()) {
+    errors.push(`Missing description for static API member ${path}`);
   } else if (featureName.endsWith('_event')) {
     checkDescription(
       'event',
