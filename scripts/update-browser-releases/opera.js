@@ -262,10 +262,12 @@ export const updateOperaReleases = async (options) => {
   }
 
   for (const release of releases) {
-    if (
-      !isDesktop &&
-      tracked[Number(release.version) - 1]?.status !== 'current'
-    ) {
+    const hasGap =
+      !isDesktop && tracked[Number(release.version) - 1]?.status !== 'current';
+    if (result && (hasGap || !release.engineVersion)) {
+      result += '\n\n';
+    }
+    if (hasGap) {
       result += gfmNoteblock(
         'CAUTION',
         `**${options.browserName}**: Missing a release before version ${release.version}.`,
