@@ -13,6 +13,18 @@
  * @property {string} engineVersion The version of the engine
  */
 
+/**
+ * @typedef {object} OperaOptions
+ * @property {string} browserName Display name of the browser.
+ * @property {string} bcdBrowserName Browser key in BCD.
+ * @property {string} bcdFile Path to the browser data file.
+ * @property {string} releaseFeedURL Blog feed or forum category URL.
+ * @property {number} [maxFeedPages] Maximum number of pages to fetch.
+ * @property {string[]} [releaseFilterCreator] Authors of Android announcements.
+ * @property {RegExp} titleVersionPattern Extracts the release version from a title.
+ * @property {RegExp} descriptionEngineVersionPattern Extracts the Chromium version.
+ */
+
 import fs from 'node:fs/promises';
 
 import stringify from '../lib/stringify-and-order-properties.js';
@@ -42,43 +54,11 @@ async function* feedItems(baseURL, maxPages = 1) {
 }
 
 /**
- * Builds a Release object from an RSS item.
- * @param {RSSItem} item the RSS item.
- * @param {RegExp} titleVersionPattern the pattern to match the title and extract the version.
- * @param {RegExp} descriptionEngineVersionPattern the pattern to match the description and extract the engine version.
- * @returns {Promise<Release>} the release.
- */
-const buildRelease = async (
-  item,
-  titleVersionPattern,
-  descriptionEngineVersionPattern,
-) => {
-  const version = /** @type {RegExpMatchArray} */ (
-    item.title.match(titleVersionPattern)
-  )[1];
-  const date = new Date(item.pubDate).toISOString().split('T')[0];
-  const releaseNote = item.link;
-  const engineVersion = await findEngineVersion(
-    item,
-    descriptionEngineVersionPattern,
-  );
-
-  return {
-    version,
-    date,
-    releaseNote,
-    channel: 'current',
-    engine: 'Blink',
-    engineVersion,
-  };
-};
-
-/**
  * Extracts the engine version from the item.
  * @param {RSSItem} item the RSS item.
  * @param {RegExp} engineVersionPattern the pattern to match the description or content.
  * @returns {Promise<string>} the engine version, found
- * @throws {Error} if engine version cannot be found
+ * @throws {Error} if the blog post cannot be fetched
  */
 const findEngineVersion = async (item, engineVersionPattern) => {
   const descriptionMatch = item.description.match(engineVersionPattern);
@@ -106,78 +86,204 @@ const findEngineVersion = async (item, engineVersionPattern) => {
 };
 
 /**
+ * Finds desktop releases in the Opera blog feed.
+ * @param {OperaOptions} options The Opera for Desktop options.
+ * @param {string} currentVersion The current BCD version.
+ * @returns {Promise<Release[]>} New releases from oldest to newest.
+ */
+const getDesktopReleases = async (options, currentVersion) => {
+  const releases = /** @type {Release[]} */ ([]);
+  for await (const item of feedItems(
+    options.releaseFeedURL,
+    options.maxFeedPages,
+  )) {
+    const version = item.title.match(options.titleVersionPattern)?.[1];
+    if (!version) {
+      continue;
+    }
+    if (currentVersion && Number(version) <= Number(currentVersion)) {
+      break;
+    }
+    releases.push({
+      version,
+      date: new Date(item.pubDate).toISOString().split('T')[0],
+      releaseNote: item.link,
+      channel: 'current',
+      engine: 'Blink',
+      engineVersion: await findEngineVersion(
+        item,
+        options.descriptionEngineVersionPattern,
+      ),
+    });
+  }
+  return releases.reverse();
+};
+
+/**
+ * Fetches a category or topic from the Opera forum.
+ * @param {string} url The NodeBB API URL.
+ * @returns {Promise<Response>} The forum response.
+ */
+const fetchForumData = async (url) => {
+  const response = await fetch(url, {
+    headers: {
+      'User-Agent':
+        'MDN-Browser-Release-Update-Bot/1.0 (+https://developer.mozilla.org/)',
+      Accept: 'application/json',
+    },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) {
+    throw new Error(`Opera forum request failed: HTTP ${response.status}`);
+  }
+  return response;
+};
+
+/**
+ * Finds Android announcements by the original author, even after replies.
+ * @param {OperaOptions} options The Opera for Android options.
+ * @param {string} currentVersion The current BCD version.
+ * @param {string} currentDate The current release date.
+ * @returns {Promise<Release[]>} New releases from oldest to newest.
+ */
+const getAndroidReleases = async (options, currentVersion, currentDate) => {
+  const { releaseFeedURL, maxFeedPages = 1, releaseFilterCreator } = options;
+  const { origin } = new URL(releaseFeedURL);
+  const topics = new Map();
+
+  for (let page = 1; page <= maxFeedPages; page++) {
+    const url = page === 1 ? releaseFeedURL : `${releaseFeedURL}?page=${page}`;
+    const response = await fetchForumData(url);
+    const category = await response.json();
+    if (!Array.isArray(category?.topics)) {
+      throw new Error('Missing topics in Opera forum category');
+    }
+    for (const topic of category.topics) {
+      if (
+        topic?.deleted ||
+        !releaseFilterCreator?.includes(topic?.user?.username) ||
+        typeof topic.title !== 'string' ||
+        typeof topic.timestampISO !== 'string'
+      ) {
+        continue;
+      }
+      const version = Number(
+        topic.title.match(options.titleVersionPattern)?.[1],
+      );
+      const date = new Date(topic.timestampISO);
+      if (
+        !Number.isSafeInteger(version) ||
+        !Number.isSafeInteger(topic.tid) ||
+        topic.tid <= 0 ||
+        version <= Number(currentVersion) ||
+        typeof topic.slug !== 'string' ||
+        !/^\d+\/[a-z0-9-]+$/.test(topic.slug) ||
+        !topic.slug.startsWith(`${topic.tid}/`) ||
+        Number.isNaN(date.getTime()) ||
+        !topic.timestampISO.startsWith(date.toISOString().slice(0, 11))
+      ) {
+        continue;
+      }
+      topics.set(version, {
+        slug: topic.slug,
+        date: date.toISOString().slice(0, 10),
+      });
+    }
+
+    // Topics are ordered by last activity, so an older release can come first.
+    const lastActivity = category.topics.at(-1)?.lastposttimeISO;
+    if (
+      !category.pagination?.next?.active ||
+      (typeof lastActivity === 'string' && lastActivity < currentDate)
+    ) {
+      break;
+    }
+  }
+
+  const releases = /** @type {Release[]} */ ([]);
+  for (const version of [...topics.keys()].sort((a, b) => a - b)) {
+    const { slug, date } = topics.get(version);
+    const response = await fetchForumData(`${origin}/api/topic/${slug}`);
+    const thread = await response.json();
+    const post =
+      Array.isArray(thread?.posts) && Number.isSafeInteger(thread.mainPid)
+        ? thread.posts.find((item) => item?.pid === thread.mainPid)
+        : undefined;
+    const content =
+      !post?.deleted && typeof post?.content === 'string' ? post.content : '';
+    releases.push({
+      version: String(version),
+      date,
+      releaseNote: `${origin}/topic/${slug}`,
+      channel: 'current',
+      engine: 'Blink',
+      engineVersion:
+        content.match(options.descriptionEngineVersionPattern)?.[1] ?? '',
+    });
+  }
+  return releases;
+};
+
+/**
  * Updates the JSON files listing the Opera browser releases.
- * @param {*} options The list of options for this type of Safari.
+ * @param {OperaOptions} options The list of options for this type of Opera.
  * @returns {Promise<string>} The log of what has been generated (empty if nothing)
  */
 export const updateOperaReleases = async (options) => {
   const browser = options.bcdBrowserName;
 
   const isDesktop = browser === 'opera';
+  const postType = isDesktop ? 'blog post' : 'forum post';
 
   let result = '';
 
   const file = await fs.readFile(`${options.bcdFile}`, 'utf-8');
   const data = JSON.parse(file.toString());
+  const tracked = data.browsers[browser].releases;
 
-  // Find the version currently tracked as "current" to use as stopping condition.
-  const [currentBCDVersion] =
-    Object.entries(data.browsers[browser].releases).find(
-      ([, r]) => r.status === 'current',
-    ) ?? [];
+  const currentBCDVersion =
+    Object.keys(tracked).find(
+      (version) => tracked[version].status === 'current',
+    ) ?? '';
 
-  const newItems = /** @type {RSSItem[]} */ ([]);
+  const releases = isDesktop
+    ? await getDesktopReleases(options, currentBCDVersion)
+    : await getAndroidReleases(
+        options,
+        currentBCDVersion,
+        tracked[currentBCDVersion]?.release_date ?? '',
+      );
 
-  for await (const item of feedItems(
-    options.releaseFeedURL,
-    options.maxFeedPages ?? 1,
-  )) {
-    if (
-      options.releaseFilterCreator &&
-      !options.releaseFilterCreator.includes(item['dc:creator'])
-    ) {
-      continue;
-    }
-    if (!options.titleVersionPattern.test(item.title)) {
-      continue;
-    }
-    const version = /** @type {RegExpMatchArray} */ (
-      item.title.match(options.titleVersionPattern)
-    )[1];
-    if (currentBCDVersion && Number(version) <= Number(currentBCDVersion)) {
-      break;
-    }
-    newItems.push(item);
-  }
-
-  if (!newItems.length) {
+  if (!releases.length) {
     return gfmNoteblock(
       'NOTE',
-      `**${options.browserName}**: No new release announcements found in [this RSS feed](<${options.releaseFeedURL}>).`,
+      `**${options.browserName}**: No new release announcements found in [this ${isDesktop ? 'RSS feed' : 'forum category'}](<${options.releaseFeedURL}>).`,
     );
   }
 
-  // Process releases from oldest to newest.
-  for (const item of newItems.reverse()) {
-    const release = await buildRelease(
-      item,
-      options.titleVersionPattern,
-      options.descriptionEngineVersionPattern,
-    );
-
+  for (const release of releases) {
+    if (
+      !isDesktop &&
+      tracked[Number(release.version) - 1]?.status !== 'current'
+    ) {
+      result += gfmNoteblock(
+        'CAUTION',
+        `**${options.browserName}**: Missing a release before version ${release.version}.`,
+      );
+      break;
+    }
     if (!release.engineVersion) {
-      const existingEngineVersion =
-        data.browsers[browser].releases[release.version]?.engine_version;
+      const existingEngineVersion = tracked[release.version]?.engine_version;
       if (!existingEngineVersion) {
         result += gfmNoteblock(
           'CAUTION',
-          `**${options.browserName}**: No engine version found in [this blog post](<${release.releaseNote}>).`,
+          `**${options.browserName}**: No engine version found in [this ${postType}](<${release.releaseNote}>).`,
         );
         continue;
       }
       result += gfmNoteblock(
         'WARNING',
-        `**${options.browserName}**: No engine version found in [this blog post](<${release.releaseNote}>). Using existing engine version instead.`,
+        `**${options.browserName}**: No engine version found in [this ${postType}](<${release.releaseNote}>). Using existing engine version instead.`,
       );
       release.engineVersion = existingEngineVersion;
     }
@@ -206,12 +312,8 @@ export const updateOperaReleases = async (options) => {
   }
 
   if (isDesktop) {
-    // Determine the latest processed release (last item after oldest-to-newest reversal).
-    const latestVersion = /** @type {RegExpMatchArray} */ (
-      newItems[newItems.length - 1].title.match(options.titleVersionPattern)
-    )[1];
-    const latestEngineVersion =
-      data.browsers[browser].releases[latestVersion]?.engine_version;
+    const latestVersion = releases[releases.length - 1].version;
+    const latestEngineVersion = tracked[latestVersion]?.engine_version;
 
     if (latestEngineVersion) {
       // 1. Set next release to "beta".
