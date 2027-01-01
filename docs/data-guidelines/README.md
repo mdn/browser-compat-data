@@ -98,6 +98,19 @@ Do not use `"preview"` for planned but not yet implemented support changes. In o
 
 This guideline was adopted to protect the quality of stable data in the face of schedule uncertainty. To learn more about the adoption of `"preview"` values, see [#12344](https://github.com/mdn/browser-compat-data/issues/12344) and [#10334](https://github.com/mdn/browser-compat-data/pull/10334).
 
+## Features behind flags are presumptively buggy
+
+Other guidelines notwithstanding, avoid recording notes and `partial_implementation` for features behind flags.
+Features behind flags are understood to be in development and may have serious bugs.
+But since the entire feature is behind a flag, there is no expectation of strict compatibility with other browsers.
+
+Avoid recording notes or `partial_implementation` unless one of the following extraordinary situations apply:
+
+- The feature behind the flag represents the behavior of a different specification than the one given by `spec_url` value and the specified behavior substantially differs between specifications (for example, when a WICG specification moves into WHATWG and CSSWG specifications with major revisions).
+- The feature behind the flag represents behavior that is dramatically different from the contemporary specification and there exists another browser shipping the feature without a flag.
+
+This guideline was proposed and adopted in [TK](<>).
+
 ## `"partial_implementation"` general usage guidelines
 
 The partial implementation flag often requires a judgment call.
