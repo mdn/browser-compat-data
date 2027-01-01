@@ -503,9 +503,17 @@
                 "web-features:frame-sizing"
               ],
               "support": {
-                "chrome": {
-                  "version_added": "154"
-                },
+                "chrome": [
+                  {
+                    "version_added": "156"
+                  },
+                  {
+                    "version_added": "154",
+                    "version_removed": "156",
+                    "partial_implementation": true,
+                    "notes": "Does not respond to changes in the size of the `<iframe>` element. See [bug 565383556](https://crbug.com/565383556)."
+                  }
+                ],
                 "chrome_android": "mirror",
                 "edge": "mirror",
                 "firefox": {
