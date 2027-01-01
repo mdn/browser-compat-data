@@ -12,11 +12,17 @@
             "chrome": {
               "version_added": "93"
             },
-            "chrome_android": {
-              "version_added": "93",
-              "partial_implementation": true,
-              "notes": "Chrome for Android does not maintain minimum contrast for legibility of the control. See [bug 343503163](https://crbug.com/343503163)."
-            },
+            "chrome_android": [
+              {
+                "version_added": "150"
+              },
+              {
+                "version_added": "93",
+                "version_removed": "150",
+                "partial_implementation": true,
+                "notes": "Chrome for Android does not maintain minimum contrast for legibility of the control. See [bug 343503163](https://crbug.com/343503163)."
+              }
+            ],
             "edge": "mirror",
             "firefox": {
               "version_added": "92"
