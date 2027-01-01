@@ -62,7 +62,7 @@ After we've collected all of the required information, make a plan for what to d
 
 - **Comment suggesting next steps**, such as:
   - Finding or writing a minimal test case.
-  - Running tests in BrowserStack or Sauce Labs.
+  - Running tests in BrowserStack.
   - Updating the data files with a pull request.
 
   Or, if you're not sure what the next step is, ask for ideas, input, or help.
