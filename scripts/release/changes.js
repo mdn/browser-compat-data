@@ -1,3 +1,4 @@
+/** @import * as $k$$l$utils$k$js from './utils.js'; */
 /* This file is a part of @mdn/browser-compat-data
  * See LICENSE file for more information. */
 
@@ -21,7 +22,7 @@ import cliProgress from 'cli-progress';
 
 import diffFeatures from '../diff-features.js';
 
-import { queryPRs } from './utils.js';
+import { filterPullsInBase, queryPRs } from './utils.js';
 
 /**
  * Format a feature change in Markdown
@@ -62,18 +63,17 @@ export const formatChanges = (changes) => {
 /**
  * Get all the pulls that have been merged on GitHub
  * @param {string} fromDate The start date to get merged pulls from
- * @returns {FeatureChange[]} The pull requests that have been merged
+ * @returns {($k$$l$utils$k$js.MergedPull & {url: string})[]} The pull requests that have been merged
  */
 const pullsFromGitHub = (fromDate) =>
   queryPRs({
     search: `is:pr merged:>=${fromDate}`,
-    json: 'number,url,mergeCommit',
-    jq: '[.[] | { mergeCommit: .mergeCommit.oid, number: .number, url: .url }]', // Flatten the structure provided by GitHub
+    json: 'number,url,mergedAt,mergeCommit',
   });
 
 /**
  * Get the diff from the pull request
- * @param {FeatureChange} pull The pull request to test
+ * @param {Omit<FeatureChange, 'feature'>} pull The pull request to test
  * @returns {Promise<{ added: string[]; removed: string[] }>} The changes from the pull request
  */
 const getDiff = async (pull) => {
@@ -83,7 +83,7 @@ const getDiff = async (pull) => {
     diff = await diffFeatures({ ref1: pull.mergeCommit, quiet: true });
   } catch (e) {
     throw new Error(
-      `${styleText('red', String(e))}\n ${styleText('yellow', `(Failed to diff features for #${pull.number}, skipping)`)}`,
+      `${styleText('red', String(e))}\n ${styleText('yellow', `(Failed to diff features for #${pull.number})`)}`,
       { cause: e },
     );
   }
@@ -119,7 +119,12 @@ export const getChanges = async (date) => {
     {},
     cliProgress.Presets.shades_classic,
   );
-  const pulls = pullsFromGitHub(date);
+  /** @type {Omit<FeatureChange, 'feature'>[]} */
+  const pulls = filterPullsInBase(pullsFromGitHub(date)).map((pull) => ({
+    mergeCommit: pull.mergeCommit.oid,
+    number: pull.number,
+    url: pull.url,
+  }));
 
   /** @type {Changes} */
   const changes = {

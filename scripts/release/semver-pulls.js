@@ -1,7 +1,7 @@
 /* This file is a part of @mdn/browser-compat-data
  * See LICENSE file for more information. */
 
-import { queryPRs } from './utils.js';
+import { filterPullsInBase, queryPRs } from './utils.js';
 
 const releaseNotesLabels = {
   major: 'semver-major-bump',
@@ -18,9 +18,13 @@ export const getSemverBumpPulls = (fromDate) =>
     Object.fromEntries(
       ['major', 'minor'].map((l) => [
         l,
-        queryPRs({
-          search: `merged:>=${fromDate} label:"${releaseNotesLabels[l]}"`,
-        }),
+        filterPullsInBase(
+          queryPRs({
+            json: 'number,url,mergedAt,mergeCommit',
+            search: `merged:>=${fromDate} label:"${releaseNotesLabels[l]}"`,
+          }),
+          { quiet: true },
+        ),
       ]),
     )
   );

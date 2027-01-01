@@ -1,6 +1,10 @@
 /* This file is a part of @mdn/browser-compat-data
  * See LICENSE file for more information. */
 
+import { styleText } from 'node:util';
+
+import { spawnSync } from 'cross-spawn';
+
 import { spawn } from '../../utils/index.js';
 
 /**
@@ -51,6 +55,7 @@ export const githubAPI = (endpoint) =>
 export const queryPRs = (queryArgs) => {
   const searchDetails = {
     limit: 1000, // As many PRs as GitHub will allow
+    base: 'main',
     json: 'number',
     ...queryArgs,
   };
@@ -68,6 +73,112 @@ export const queryPRs = (queryArgs) => {
  */
 export const fetchMain = () => {
   spawn('git', ['fetch', 'origin', 'main']);
+};
+
+/**
+ * Run a git command and return its exit status, throwing only if it could not run
+ * @param {string[]} args The git arguments
+ * @param {string} [cwd] The directory to run in
+ * @returns {{ status: number | null; stdout: string; stderr: string }} The result
+ */
+const git = (args, cwd) => {
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  if (result.error) {
+    throw result.error;
+  }
+  return {
+    status: result.status,
+    stdout: result.stdout?.trim() || '',
+    stderr: result.stderr?.trim() || '',
+  };
+};
+
+/**
+ * @typedef {object} MergedPull
+ * @property {number} number The pull request number
+ * @property {string} [url] The pull request URL
+ * @property {string} [mergedAt] When the pull request was merged (ISO 8601)
+ * @property {{ oid: string } | null} [mergeCommit] The merge commit as reported by GitHub
+ */
+
+/**
+ * Keep only the pull requests whose merge commit is in `base`. A PR merged after
+ * `base` was fetched is not part of the release and is picked up by the next run.
+ * @template {MergedPull} T
+ * @param {T[]} pulls The pull requests, with `mergeCommit` and `mergedAt` queried from GitHub
+ * @param {object} [options] The options
+ * @param {string} [options.base] The ref the release is built from
+ * @param {string} [options.cwd] The repository directory
+ * @param {boolean} [options.quiet] Do not log deferred pull requests
+ * @returns {(T & { mergeCommit: { oid: string } })[]} The pull requests contained in `base`
+ */
+export const filterPullsInBase = (
+  pulls,
+  { base = 'origin/main', cwd, quiet = false } = {},
+) => {
+  const shallow = git(['rev-parse', '--is-shallow-repository'], cwd);
+  if (shallow.status !== 0) {
+    throw new Error(`git rev-parse failed: ${shallow.stderr}`);
+  }
+  if (shallow.stdout === 'true') {
+    throw new Error('The release script requires a full clone (not shallow).');
+  }
+
+  /** @type {number | undefined} */
+  let baseTime;
+
+  return /** @type {(T & { mergeCommit: { oid: string } })[]} */ (
+    pulls.filter((pull) => {
+      const sha = pull.mergeCommit?.oid;
+      if (!sha) {
+        throw new Error(
+          `#${pull.number} (${pull.url ?? 'no URL'}) has no merge commit.`,
+        );
+      }
+
+      let inBase = false;
+      if (git(['cat-file', '-e', `${sha}^{commit}`], cwd).status === 0) {
+        const { status, stderr } = git(
+          ['merge-base', '--is-ancestor', sha, base],
+          cwd,
+        );
+        if (status !== 0 && status !== 1) {
+          throw new Error(
+            `git merge-base failed for #${pull.number} (status ${status}): ${stderr}`,
+          );
+        }
+        inBase = status === 0;
+      }
+      if (inBase) {
+        return true;
+      }
+
+      // Only a PR merged after `base` was fetched may be deferred
+      if (baseTime === undefined) {
+        const log = git(['log', '-1', '--format=%cI', base], cwd);
+        if (log.status !== 0) {
+          throw new Error(`git log failed for ${base}: ${log.stderr}`);
+        }
+        baseTime = Date.parse(log.stdout);
+      }
+      const mergedTime = Date.parse(pull.mergedAt ?? '');
+      if (!(mergedTime > baseTime)) {
+        throw new Error(
+          `The merge commit ${sha} of #${pull.number} is not in ${base}, but the PR was not merged after it.`,
+        );
+      }
+
+      if (!quiet) {
+        console.log(
+          styleText(
+            'yellow',
+            `#${pull.number} merged after ${base} was fetched, deferring to the next release PR run`,
+          ),
+        );
+      }
+      return false;
+    })
+  );
 };
 
 /**
